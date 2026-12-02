@@ -1,29 +1,10 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  LockKeyhole,
-  LockKeyholeOpen,
-  Users,
-  Wrench,
-  Plus,
-  Search,
-  CalendarDays,
-  Clock,
-  UserRound,
-  Phone,
-  Hash,
-  Eye,
-  Pencil,
-  Trash2,
-  RefreshCw,
-  Unlock,
-  X,
-  CheckCircle2,
-  AlertCircle,
-  History,
-  ArrowUpRight,
-  Timer,
-  MapPin,
+  LockKeyhole,LockKeyholeOpen, Users,Wrench,Plus,Search, CalendarDays,Clock,
+  UserRound,Phone, Hash, Eye, Pencil,Trash2,RefreshCw,Unlock,
+  X, CheckCircle2, AlertCircle, History, ArrowUpRight,
+  Timer,MapPin,
 } from "lucide-react";
 
 import "./LockerManagement.css";
@@ -67,9 +48,7 @@ const getLockerStatus = (locker) => {
   if (locker.maintenance) return "Maintenance";
   if (!locker.assignment) return "Available";
 
-  return locker.assignment.expiryDate < getToday()
-    ? "Expired"
-    : "Occupied";
+  return locker.assignment.expiryDate < getToday() ? "Expired" : "Occupied";
 };
 
 const createInitialLockers = () => {
@@ -93,6 +72,8 @@ const createInitialLockers = () => {
         memberName: "Ali Ahmed",
         memberId: "KX-1001",
         phone: "03001234567",
+        membershipPlan: "Premium",
+        paymentStatus: "Paid",
         issueDate: addDays(today, -10),
         expiryDate: addDays(today, 20),
       };
@@ -103,6 +84,8 @@ const createInitialLockers = () => {
         memberName: "Usman Khalid",
         memberId: "KX-1002",
         phone: "03009876543",
+        membershipPlan: "Basic",
+        paymentStatus: "Unpaid",
         issueDate: addDays(today, -25),
         expiryDate: addDays(today, -2),
       };
@@ -113,6 +96,8 @@ const createInitialLockers = () => {
         memberName: "Sara Ahmed",
         memberId: "KX-1003",
         phone: "03111234567",
+        membershipPlan: "VIP",
+        paymentStatus: "Paid",
         issueDate: addDays(today, -5),
         expiryDate: addDays(today, 25),
       };
@@ -142,7 +127,19 @@ const createInitialLockers = () => {
 const readLockers = () => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : createInitialLockers();
+    if (!saved) return createInitialLockers();
+
+    // Keep older locker assignments compatible with the new payment/plan fields.
+    return JSON.parse(saved).map((locker) => ({
+      ...locker,
+      assignment: locker.assignment
+        ? {
+            ...locker.assignment,
+            membershipPlan: locker.assignment.membershipPlan || "",
+            paymentStatus: locker.assignment.paymentStatus || "",
+          }
+        : null,
+    }));
   } catch {
     return createInitialLockers();
   }
@@ -150,11 +147,14 @@ const readLockers = () => {
 
 const emptyForm = {
   number: "",
+  lockerId: "",
   zone: "Male Section",
   type: "Standard",
   memberName: "",
   memberId: "",
   phone: "",
+  membershipPlan: "Basic",
+  paymentStatus: "",
   issueDate: getToday(),
   duration: "30",
   extension: "30",
@@ -168,6 +168,7 @@ const LockerManagement = () => {
   const [selectedLocker, setSelectedLocker] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [notification, setNotification] = useState("");
+  const [detailsEdit, setDetailsEdit] = useState({ membershipPlan: "", paymentStatus: "" });
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(lockers));
@@ -220,6 +221,8 @@ const LockerManagement = () => {
         locker.assignment?.memberName,
         locker.assignment?.memberId,
         locker.assignment?.phone,
+        locker.assignment?.membershipPlan,
+        locker.assignment?.paymentStatus,
       ]
         .filter(Boolean)
         .some((value) => String(value).toLowerCase().includes(searchText));
@@ -250,9 +253,57 @@ const LockerManagement = () => {
     setModal("assign");
   };
 
+  const openAssignMember = () => {
+    const availableLocker = lockers.find(
+      (locker) => getLockerStatus(locker) === "Available"
+    );
+
+    if (!availableLocker) {
+      setNotification("No available lockers are currently ready for assignment.");
+      return;
+    }
+
+    setSelectedLocker(null);
+    setForm({
+      ...emptyForm,
+      lockerId: availableLocker.id,
+      issueDate: getToday(),
+    });
+    setModal("assign");
+  };
+
   const openDetails = (locker) => {
     setSelectedLocker(locker);
+    setDetailsEdit({
+      membershipPlan: locker.assignment?.membershipPlan || "Basic",
+      paymentStatus: locker.assignment?.paymentStatus || "",
+    });
     setModal("details");
+  };
+
+  const saveMemberSettings = () => {
+    if (!selectedLocker?.assignment) return;
+    if (!detailsEdit.membershipPlan || !detailsEdit.paymentStatus) {
+      setNotification("Please select both membership plan and payment status.");
+      return;
+    }
+
+    const updatedAssignment = {
+      ...selectedLocker.assignment,
+      membershipPlan: detailsEdit.membershipPlan,
+      paymentStatus: detailsEdit.paymentStatus,
+    };
+
+    setLockers((previous) => previous.map((locker) =>
+      locker.id === selectedLocker.id
+        ? { ...locker, assignment: updatedAssignment }
+        : locker
+    ));
+    setSelectedLocker((previous) => ({
+      ...previous,
+      assignment: updatedAssignment,
+    }));
+    setNotification("Membership plan and payment status updated successfully.");
   };
 
   const openExtend = (locker) => {
@@ -300,10 +351,25 @@ const LockerManagement = () => {
   const assignLocker = (e) => {
     e.preventDefault();
 
+    const targetLocker =
+      selectedLocker || lockers.find((locker) => locker.id === form.lockerId);
+
+    if (!targetLocker) {
+      setNotification("Please select a locker.");
+      return;
+    }
+
+    if (getLockerStatus(targetLocker) !== "Available") {
+      setNotification("This locker is no longer available. Please choose another locker.");
+      return;
+    }
+
     if (
       !form.memberName.trim() ||
       !form.memberId.trim() ||
       !form.phone.trim() ||
+      !form.membershipPlan ||
+      !form.paymentStatus ||
       !form.issueDate ||
       Number(form.duration) < 1
     ) {
@@ -320,13 +386,15 @@ const LockerManagement = () => {
 
     setLockers((previous) =>
       previous.map((locker) =>
-        locker.id === selectedLocker.id
+        locker.id === targetLocker.id
           ? {
               ...locker,
               assignment: {
                 memberName: form.memberName.trim(),
                 memberId: form.memberId.trim(),
                 phone: form.phone.trim(),
+                membershipPlan: form.membershipPlan,
+                paymentStatus: form.paymentStatus,
                 issueDate: form.issueDate,
                 expiryDate,
               },
@@ -336,8 +404,10 @@ const LockerManagement = () => {
     );
 
     setModal(null);
-    setNotification(`${selectedLocker.number} assigned successfully!`);
+    setSelectedLocker(null);
+    setNotification(`${targetLocker.number} assigned successfully!`);
   };
+
 
   const releaseLocker = (locker) => {
     if (!window.confirm(`Release ${locker.number} from its current member?`)) {
@@ -480,10 +550,20 @@ const LockerManagement = () => {
           </p>
         </div>
 
-        <button className="locker-primary-btn" onClick={openAddLocker}>
-          <Plus size={19} />
-          Add New Locker
-        </button>
+        <div className="locker-header-actions">
+          <button
+            className="locker-primary-btn locker-assign-member-btn"
+            onClick={openAssignMember}
+          >
+            <UserRound size={19} />
+            Assign Member
+          </button>
+
+          <button className="locker-primary-btn" onClick={openAddLocker}>
+            <Plus size={19} />
+            Add New Locker
+          </button>
+        </div>
       </div>
 
       {/* STATISTICS */}
@@ -642,7 +722,9 @@ const LockerManagement = () => {
             <thead>
               <tr>
                 <th>LOCKER</th>
-                <th>MEMBER DETAILS</th>
+                <th>MEMBER NAME</th>
+                <th>MEMBERSHIP PLAN</th>
+                <th>PAYMENT STATUS</th>
                 <th>ISSUE DATE</th>
                 <th>EXPIRY DATE</th>
                 <th>DURATION LEFT</th>
@@ -686,6 +768,23 @@ const LockerManagement = () => {
                             : "Not assigned"}
                         </span>
                       )}
+                    </td>
+
+                    <td>
+                      {assignment ? (
+                        <span className="locker-plan-label">
+                          {assignment.membershipPlan || "Not set"}
+                        </span>
+                      ) : "—"}
+                    </td>
+
+                    <td>
+                      {assignment ? (
+                        <span className={`locker-payment-status ${(assignment.paymentStatus || "Not set").toLowerCase().replace(/\s+/g, "-")}`}>
+                          <i />
+                          {assignment.paymentStatus || "Not set"}
+                        </span>
+                      ) : "—"}
                     </td>
 
                     <td>
@@ -905,14 +1004,36 @@ const LockerManagement = () => {
             {/* ASSIGN LOCKER */}
             {modal === "assign" && (
               <form onSubmit={assignLocker}>
-                <div className="locker-selected-info">
-                  <LockKeyhole size={23} />
-                  <div>
-                    <strong>{selectedLocker?.number}</strong>
-                    <span>{selectedLocker?.zone} · {selectedLocker?.type}</span>
+                {selectedLocker ? (
+                  <div className="locker-selected-info">
+                    <LockKeyhole size={23} />
+                    <div>
+                      <strong>{selectedLocker.number}</strong>
+                      <span>{selectedLocker.zone} · {selectedLocker.type}</span>
+                    </div>
+                    <span className="locker-status available"><i /> Available</span>
                   </div>
-                  <span className="locker-status available"><i /> Available</span>
-                </div>
+                ) : (
+                  <div className="locker-form-group">
+                    <label>Select Available Locker *</label>
+                    <div className="locker-input-wrapper">
+                      <LockKeyhole size={18} />
+                      <select
+                        value={form.lockerId}
+                        onChange={(e) => updateForm("lockerId", e.target.value)}
+                        required
+                      >
+                        {lockers
+                          .filter((locker) => getLockerStatus(locker) === "Available")
+                          .map((locker) => (
+                            <option key={locker.id} value={locker.id}>
+                              {locker.number} — {locker.zone} ({locker.type})
+                            </option>
+                          ))}
+                      </select>
+                    </div>
+                  </div>
+                )}
 
                 <div className="locker-form-group">
                   <label>Member Name *</label>
@@ -953,6 +1074,34 @@ const LockerManagement = () => {
                         required
                       />
                     </div>
+                  </div>
+                </div>
+
+                <div className="locker-form-grid">
+                  <div className="locker-form-group">
+                    <label>Membership Plan *</label>
+                    <select
+                      value={form.membershipPlan}
+                      onChange={(e) => updateForm("membershipPlan", e.target.value)}
+                      required
+                    >
+                      <option value="Basic">Basic</option>
+                      <option value="Premium">Premium</option>
+                      <option value="VIP">VIP</option>
+                    </select>
+                  </div>
+
+                  <div className="locker-form-group">
+                    <label>Payment Status *</label>
+                    <select
+                      value={form.paymentStatus}
+                      onChange={(e) => updateForm("paymentStatus", e.target.value)}
+                      required
+                    >
+                      <option value="" disabled>Select payment status</option>
+                      <option value="Paid">Paid</option>
+                      <option value="Unpaid">Unpaid</option>
+                    </select>
                   </div>
                 </div>
 
@@ -1103,6 +1252,30 @@ const LockerManagement = () => {
                         <small>Phone Number</small>
                         <strong>{selectedLocker.assignment.phone}</strong>
                       </div>
+                      <div className="locker-form-group">
+                        <CheckCircle2 size={17} />
+                        <small>Membership Plan</small>
+                        <select
+                          value={detailsEdit.membershipPlan}
+                          onChange={(e) => setDetailsEdit((previous) => ({ ...previous, membershipPlan: e.target.value }))}
+                        >
+                          <option value="Basic">Basic</option>
+                          <option value="Premium">Premium</option>
+                          <option value="VIP">VIP</option>
+                        </select>
+                      </div>
+                      <div className="locker-form-group">
+                        <CheckCircle2 size={17} />
+                        <small>Payment Status</small>
+                        <select
+                          value={detailsEdit.paymentStatus}
+                          onChange={(e) => setDetailsEdit((previous) => ({ ...previous, paymentStatus: e.target.value }))}
+                        >
+                          <option value="" disabled>Select payment status</option>
+                          <option value="Paid">Paid</option>
+                          <option value="Unpaid">Unpaid</option>
+                        </select>
+                      </div>
                       <div>
                         <CalendarDays size={17} />
                         <small>Issue Date</small>
@@ -1126,6 +1299,13 @@ const LockerManagement = () => {
                     </div>
 
                     <div className="locker-detail-actions">
+                      <button
+                        type="button"
+                        className="locker-primary-btn"
+                        onClick={saveMemberSettings}
+                      >
+                        <CheckCircle2 size={17} /> Save Member Details
+                      </button>
                       <button
                         className="locker-primary-btn"
                         onClick={() => openExtend(selectedLocker)}
