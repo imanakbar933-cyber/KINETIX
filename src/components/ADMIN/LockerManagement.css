@@ -1883,3 +1883,61 @@
     justify-content: center;
   }
 }
+
+.locker-plan-label {
+  color: #03ea04;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.locker-payment-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.locker-payment-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #03ea04;
+}
+
+.locker-payment-status.unpaid i {
+  background: #ff5252;
+}
+
+.locker-payment-status.unpaid {
+  color: #ff5252;
+}
+
+.locker-payment-status.paid {
+  color: #03ea04;
+}
+
+.locker-payment-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.locker-payment-toggle-btn {
+  background: rgba(3, 234, 4, 0.08);
+  color: #03ea04;
+  border: 1px solid rgba(3, 234, 4, 0.35);
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.locker-payment-toggle-btn:hover {
+  background: #03ea04;
+  color: #000;
+  box-shadow: 0 0 12px rgba(3, 234, 4, 0.3);
+}

@@ -19,6 +19,9 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 
+// User Profile
+import UserProfile from "./components/UserProfile.jsx";
+
 // Main Website Pages
 import Home from "./pages/App.jsx";
 import About from "./pages/About.jsx";
@@ -205,6 +208,12 @@ function AppLayout() {
           <Route path="/schedules" element={<SchedulePage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />
+
+          {/* USER PROFILE */}
+          <Route
+            path="/user-profile"
+            element={<UserProfile />}
+          />
 
           {/* PUBLIC TRAINERS PAGE */}
           <Route path="/trainers" element={<Team />} />
