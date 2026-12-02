@@ -5,31 +5,31 @@ import {
 } from "lucide-react";
 import "./BatchSchedule.css";
 
-// ✅ Initial Data
+// ✅ Professional Class Names with Pakistani Trainers
 const initialScheduleData = [
   { day: "MON", date: 13, classes: [
-    { id: 1, time: "06:00 AM", title: "Sunrise Yoga", trainer: "Rachel Morgan", type: "Yoga", duration: "60 min", booked: 18, capacity: 20, color: "orange" },
-    { id: 2, time: "08:00 AM", title: "HIIT Burn", trainer: "Andre Jackson", type: "HIIT", duration: "45 min", booked: 15, capacity: 20, color: "orange" }
+    { id: 1, time: "06:00 AM", title: "Power Yoga", trainer: "Ayesha Siddiqui", type: "Yoga", duration: "60 min", booked: 18, capacity: 20, color: "orange" },
+    { id: 2, time: "08:00 AM", title: "HIIT Inferno", trainer: "Hamza Sheikh", type: "HIIT", duration: "45 min", booked: 15, capacity: 20, color: "orange" }
   ]},
   { day: "TUE", date: 14, classes: [
-    { id: 3, time: "07:00 AM", title: "Spin Cardio", trainer: "Lauren Hayes", type: "Cardio", duration: "50 min", booked: 15, capacity: 20, color: "green" },
-    { id: 4, time: "05:30 PM", title: "Zumba Party", trainer: "Daniel Foster", type: "Zumba", duration: "60 min", booked: 22, capacity: 25, color: "orange" }
+    { id: 3, time: "07:00 AM", title: "Spin Cycling", trainer: "Zainab Fatima", type: "Cardio", duration: "50 min", booked: 15, capacity: 20, color: "green" },
+    { id: 4, time: "05:30 PM", title: "Cardio Dance", trainer: "Sana Malik", type: "Zumba", duration: "60 min", booked: 22, capacity: 25, color: "orange" }
   ]},
   { day: "WED", date: 15, classes: [
-    { id: 5, time: "06:30 AM", title: "Vinyasa Flow", trainer: "Rachel Morgan", type: "Yoga", duration: "60 min", booked: 10, capacity: 20, color: "green" },
-    { id: 6, time: "07:30 AM", title: "Tabata HIIT", trainer: "Andre Jackson", type: "HIIT", duration: "45 min", booked: 20, capacity: 20, color: "green" }
+    { id: 5, time: "06:30 AM", title: "Vinyasa Flow", trainer: "Ayesha Siddiqui", type: "Yoga", duration: "60 min", booked: 10, capacity: 20, color: "green" },
+    { id: 6, time: "07:30 AM", title: "Strength & Conditioning", trainer: "Bilal Ahmed", type: "Strength", duration: "60 min", booked: 20, capacity: 20, color: "green" }
   ]},
   { day: "THU", date: 16, classes: [
-    { id: 7, time: "08:00 AM", title: "Endurance Ride", trainer: "Lauren Hayes", type: "Cardio", duration: "50 min", booked: 18, capacity: 20, color: "orange" },
-    { id: 8, time: "06:30 PM", title: "Dance Cardio", trainer: "Daniel Foster", type: "Zumba", duration: "60 min", booked: 25, capacity: 25, color: "orange" }
+    { id: 7, time: "08:00 AM", title: "Endurance Ride", trainer: "Usman Ghani", type: "Cardio", duration: "50 min", booked: 18, capacity: 20, color: "orange" },
+    { id: 8, time: "06:30 PM", title: "Zumba Fitness", trainer: "Sana Malik", type: "Zumba", duration: "60 min", booked: 25, capacity: 25, color: "orange" }
   ]},
   { day: "FRI", date: 17, classes: [
-    { id: 9, time: "06:00 AM", title: "Morning Yoga", trainer: "Rachel Morgan", type: "Yoga", duration: "60 min", booked: 16, capacity: 20, color: "orange" },
-    { id: 10, time: "05:00 PM", title: "Fat Burn HIIT", trainer: "Daniel Foster", type: "HIIT", duration: "45 min", booked: 20, capacity: 20, color: "orange" }
+    { id: 9, time: "06:00 AM", title: "Sunrise Yoga", trainer: "Ayesha Siddiqui", type: "Yoga", duration: "60 min", booked: 16, capacity: 20, color: "orange" },
+    { id: 10, time: "05:00 PM", title: "Fat Burn HIIT", trainer: "Hamza Sheikh", type: "HIIT", duration: "45 min", booked: 20, capacity: 20, color: "orange" }
   ]},
   { day: "SAT", date: 18, classes: [
-    { id: 11, time: "09:00 AM", title: "Weekend Flow", trainer: "Rachel Morgan", type: "Yoga", duration: "75 min", booked: 12, capacity: 25, color: "green" },
-    { id: 12, time: "10:30 AM", title: "Bootcamp HIIT", trainer: "Andre Jackson", type: "HIIT", duration: "60 min", booked: 24, capacity: 25, color: "orange" }
+    { id: 11, time: "09:00 AM", title: "Weekend Mobility", trainer: "Ayesha Siddiqui", type: "Yoga", duration: "75 min", booked: 12, capacity: 25, color: "green" },
+    { id: 12, time: "10:30 AM", title: "Bootcamp HIIT", trainer: "Ali Khan", type: "HIIT", duration: "60 min", booked: 24, capacity: 25, color: "orange" }
   ]}
 ];
 
@@ -43,8 +43,11 @@ const BatchSchedule = () => {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [newClass, setNewClass] = useState({ title: "", trainer: "", type: "Yoga", time: "", duration: "60 min", capacity: 20, day: "MON" });
 
+  // Calendar Week State (Functional Prev/Next/Today)
+  const [currentWeekStart, setCurrentWeekStart] = useState(new Date(2026, 6, 13)); // July 13, 2026
+
   const handleDeleteClass = (dayName, classId) => {
-    if (window.confirm("Delete this class?")) {
+    if (window.confirm("Are you sure you want to delete this class?")) {
       const updatedSchedule = scheduleData.map(day => {
         if (day.day === dayName) {
           return { ...day, classes: day.classes.filter(c => c.id !== classId) };
@@ -69,7 +72,47 @@ const BatchSchedule = () => {
     setNewClass({ title: "", trainer: "", type: "Yoga", time: "", duration: "60 min", capacity: 20, day: "MON" });
   };
 
-  const filteredSchedule = scheduleData.map(day => ({
+  // Week Navigation Logic
+  const handlePrevWeek = () => {
+    const prev = new Date(currentWeekStart);
+    prev.setDate(prev.getDate() - 7);
+    setCurrentWeekStart(prev);
+  };
+
+  const handleNextWeek = () => {
+    const next = new Date(currentWeekStart);
+    next.setDate(next.getDate() + 7);
+    setCurrentWeekStart(next);
+  };
+
+  const handleToday = () => {
+    const today = new Date();
+    // Find the Monday of the current week
+    const day = today.getDay();
+    const diff = today.getDate() - day + (day === 0 ? -6 : 1);
+    setCurrentWeekStart(new Date(today.setDate(diff)));
+  };
+
+  // Format week range for display
+  const formatDate = (date) => {
+    const options = { month: 'short', day: 'numeric' };
+    return date.toLocaleDateString('en-US', options);
+  };
+
+  const getWeekRange = () => {
+    const end = new Date(currentWeekStart);
+    end.setDate(end.getDate() + 6);
+    return `${formatDate(currentWeekStart)} – ${formatDate(end)}, ${currentWeekStart.getFullYear()}`;
+  };
+
+  // Update dates based on current week start
+  const updatedScheduleWithDates = scheduleData.map((day, index) => {
+    const newDate = new Date(currentWeekStart);
+    newDate.setDate(newDate.getDate() + index);
+    return { ...day, date: newDate.getDate(), fullMonth: formatDate(newDate) };
+  });
+
+  const filteredSchedule = updatedScheduleWithDates.map(day => ({
     ...day,
     classes: day.classes.filter(cls => {
       const matchesCategory = activeCategory === "All" || cls.type === activeCategory;
@@ -82,8 +125,12 @@ const BatchSchedule = () => {
   return (
     <div className="schedule-container">
       
-      {/* ✅ HEADER FIXED: Heading Left, Button Right */}
+      {/* ✅ HEADER: Heading Left, Button Right */}
       <div className="schedule-header">
+        <div>
+          <h1>Class Schedule</h1>
+          <p>Manage your weekly gym classes and trainers.</p>
+        </div>
         <div className="header-actions">
           <button className="btn-primary" onClick={() => setIsAddModalOpen(true)}>
             <Plus size={16} /> Add Class
@@ -147,12 +194,12 @@ const BatchSchedule = () => {
         <div className="calendar-top-bar">
           <div className="week-label">
             <span className="gold-bar"></span>
-            <h3>This Week · Jul 13–19, 2026</h3>
+            <h3>This Week · {getWeekRange()}</h3>
           </div>
           <div className="calendar-nav">
-            <button className="nav-btn"><ChevronLeft size={18} /></button>
-            <button className="today-btn">Today</button>
-            <button className="nav-btn"><ChevronRight size={18} /></button>
+            <button className="nav-btn" onClick={handlePrevWeek}><ChevronLeft size={18} /></button>
+            <button className="today-btn" onClick={handleToday}>Today</button>
+            <button className="nav-btn" onClick={handleNextWeek}><ChevronRight size={18} /></button>
           </div>
         </div>
 
@@ -213,7 +260,7 @@ const BatchSchedule = () => {
                 </div>
                 <div className="form-group">
                   <label>Trainer Name</label>
-                  <input required type="text" placeholder="e.g. Rachel Morgan" value={newClass.trainer} onChange={(e) => setNewClass({...newClass, trainer: e.target.value})} />
+                  <input required type="text" placeholder="e.g. Ali Khan" value={newClass.trainer} onChange={(e) => setNewClass({...newClass, trainer: e.target.value})} />
                 </div>
               </div>
 

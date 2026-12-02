@@ -1,20 +1,19 @@
 /* ================= MAIN CONTAINER ================= */
 .schedule-container {
   background-color: #050706;
-  padding: 0px 30px 30px 30px; /* Top padding 0 ki taaki heading upar aaye */
+  padding: 30px;
   font-family: 'Inter', sans-serif;
   color: #fff;
   min-height: 100vh;
   box-sizing: border-box;
 }
 
-/* ✅ Header */
+/* ✅ HEADER (Heading Left, Button Right) */
 .schedule-header {
   display: flex;
   justify-content: space-between;
-  align-items: center; /* Center align kiya taaki button heading ke saath aaye */
+  align-items: center;
   margin-bottom: 30px;
-  margin-top: 20px; /* DashboardPage se gap diya */
 }
 
 .schedule-header h1 { 
