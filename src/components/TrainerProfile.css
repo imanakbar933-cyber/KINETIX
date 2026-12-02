@@ -1,0 +1,901 @@
+
+/* =========================
+   MAIN PAGE
+========================= */
+
+.tp-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 105px 30px 35px;
+  background: #111;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.tp-page * {
+  box-sizing: border-box;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.tp-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.tp-tag {
+  color: #03ea04;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.tp-heading h1 {
+  font-size: 32px;
+  margin: 9px 0;
+}
+
+.tp-heading p,
+.tp-members-heading p {
+  color: #aaa;
+  font-size: 15px;
+}
+
+.tp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #14351b;
+  color: #03ea04;
+  padding: 9px 16px;
+  border-radius: 25px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tp-status span {
+  width: 8px;
+  height: 8px;
+  background: #03ea04;
+  border-radius: 50%;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.tp-profile {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: #1b1b1b;
+  border: 1px solid #303030;
+  padding: 28px;
+  border-radius: 15px;
+}
+
+.tp-avatar {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  background: #263326;
+  color: #03ea04;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border: 3px solid #03ea04;
+  flex-shrink: 0;
+}
+
+.tp-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tp-main-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tp-main-info h2 {
+  font-size: 27px;
+  margin: 0 0 7px;
+}
+
+.tp-main-info p {
+  color: #aaa;
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.tp-specialization {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #03ea04;
+  font-size: 14px;
+}
+
+.tp-profile-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 17px;
+}
+
+.tp-profile-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #03ea04;
+  font-size: 14px;
+}
+
+.tp-edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #03ea04;
+  color: #111;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.tp-edit-btn:hover,
+.tp-save-btn:hover,
+.tp-close-btn:hover {
+  background: #00c900;
+}
+
+/* =========================
+   QUICK STATS
+========================= */
+
+.tp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 24px 0;
+}
+
+.tp-stat {
+  background: #1b1b1b;
+  border: 1px solid #303030;
+  border-radius: 13px;
+  padding: 23px 18px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.tp-stat > svg {
+  color: #03ea04;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.tp-stat h3 {
+  font-size: 20px;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+
+.tp-stat p {
+  color: #aaa;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* =========================
+   COMMON SECTIONS
+========================= */
+
+.tp-section {
+  background: #1b1b1b;
+  border: 1px solid #303030;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 24px;
+}
+
+.tp-section > h2,
+.tp-members-heading h2 {
+  font-size: 22px;
+  margin: 0 0 23px;
+}
+
+/* =========================
+   PERSONAL INFORMATION
+========================= */
+
+.tp-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.tp-detail {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-width: 0;
+}
+
+.tp-detail > svg {
+  color: #03ea04;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+}
+
+.tp-detail div {
+  min-width: 0;
+}
+
+.tp-detail small,
+.tp-membership small {
+  color: #999;
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+
+.tp-detail strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   MEMBERSHIP
+========================= */
+
+.tp-membership {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: center;
+}
+
+.tp-membership h3 {
+  color: #03ea04;
+  font-size: 22px;
+  margin: 0;
+}
+
+.tp-membership strong {
+  font-size: 15px;
+}
+
+/* =========================
+   MEMBERS SECTION
+========================= */
+
+.tp-members-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.tp-members-heading h2 {
+  margin-bottom: 7px;
+}
+
+.tp-count {
+  color: #03ea04;
+  background: #15351b;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* TABS */
+
+.tp-tabs {
+  display: flex;
+  gap: 12px;
+  border-bottom: 1px solid #383838;
+  margin: 25px 0;
+}
+
+.tp-tabs button {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  padding: 13px 17px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.tp-tabs button.active {
+  color: #03ea04;
+  border-bottom-color: #03ea04;
+}
+
+/* MEMBER CARDS */
+
+.tp-member-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tp-member-card {
+  background: #242424;
+  border: 1px solid #393939;
+  border-radius: 13px;
+  padding: 21px;
+  min-width: 0;
+}
+
+.tp-member-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.tp-member-avatar {
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  background: #244326;
+  color: #03ea04;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.tp-member-top h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.tp-member-top p {
+  color: #999;
+  margin: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.tp-member-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 18px 0;
+  border-top: 1px solid #393939;
+  border-bottom: 1px solid #393939;
+}
+
+.tp-member-info span {
+  display: block;
+  color: #999;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.tp-member-info strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   DIET PREVIEW
+========================= */
+
+.tp-diet-preview {
+  margin-top: 18px;
+  background: #19271b;
+  border: 1px solid #284b2a;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.tp-diet-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tp-diet-title > svg {
+  color: #03ea04;
+  flex-shrink: 0;
+}
+
+.tp-diet-title small {
+  display: block;
+  color: #aaa;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.tp-diet-title strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.tp-diet-preview button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 11px;
+  background: #03ea04;
+  color: #101010;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.tp-diet-preview .tp-edit-diet-btn {
+  margin-top: 10px;
+  background: #292929;
+  color: #03ea04;
+  border: 1px solid #03ea04;
+}
+
+.tp-diet-preview .tp-edit-diet-btn:hover {
+  background: #03ea04;
+  color: #111;
+}
+
+/* =========================
+   DIET TABLE
+========================= */
+
+.tp-diet-table {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tp-diet-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr auto;
+  gap: 20px;
+  align-items: center;
+  background: #252525;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.tp-diet-row strong,
+.tp-diet-row small {
+  display: block;
+}
+
+.tp-diet-row strong {
+  font-size: 15px;
+}
+
+.tp-diet-row small {
+  color: #999;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.tp-diet-row button {
+  background: #03ea04;
+  color: #111;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 17px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* =========================
+   MODAL OVERLAY
+========================= */
+
+.tp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, .85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* =========================
+   EDIT PROFILE & DIET MODAL
+========================= */
+
+.tp-edit-modal {
+  width: 100%;
+  max-width: 750px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #1b1b1b;
+  border: 1px solid #03ea04;
+  border-radius: 15px;
+  padding: 28px;
+}
+
+.tp-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.tp-modal-heading small {
+  color: #03ea04;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.tp-modal-heading h2 {
+  font-size: 23px;
+  margin: 9px 0;
+}
+
+.tp-modal-heading p {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.tp-modal-heading button {
+  background: #333;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  height: 38px;
+  width: 38px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tp-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.tp-edit-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #ddd;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.tp-edit-grid input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #444;
+  background: #292929;
+  color: white;
+  border-radius: 7px;
+  outline: none;
+  font-size: 15px;
+}
+
+.tp-edit-grid input:focus {
+  border-color: #03ea04;
+}
+
+.tp-full-width {
+  grid-column: 1 / -1;
+}
+
+/* EDIT MEALS */
+
+.tp-meal-heading {
+  margin: 25px 0 15px;
+  font-size: 18px;
+}
+
+.tp-edit-meals {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.tp-edit-meal {
+  background: #262626;
+  padding: 16px;
+  border: 1px solid #3b3b3b;
+  border-radius: 9px;
+}
+
+.tp-edit-meal label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #03ea04;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tp-edit-meal textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #191919;
+  border: 1px solid #444;
+  border-radius: 7px;
+  padding: 13px;
+  color: white;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  resize: vertical;
+  outline: none;
+}
+
+.tp-edit-meal textarea:focus {
+  border-color: #03ea04;
+}
+
+/* MODAL ACTIONS */
+
+.tp-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.tp-edit-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tp-cancel-btn {
+  background: #333;
+  color: white;
+  border: 1px solid #555;
+}
+
+.tp-save-btn {
+  background: #03ea04;
+  color: #111;
+  border: none;
+}
+
+/* =========================
+   VIEW DIET DETAILS MODAL
+========================= */
+
+.tp-diet-modal {
+  background: #1d1d1d;
+  border: 1px solid #03ea04;
+  border-radius: 15px;
+  padding: 27px;
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.tp-nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.tp-nutrition-grid div {
+  background: #292929;
+  padding: 16px 8px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tp-nutrition-grid svg {
+  color: #03ea04;
+}
+
+.tp-nutrition-grid strong {
+  font-size: 19px;
+}
+
+.tp-nutrition-grid span {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.tp-water {
+  background: #172b30;
+  color: #80d9ee;
+  padding: 16px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tp-meals {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tp-meal {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: #292929;
+  border-radius: 9px;
+  padding: 15px;
+}
+
+.tp-meal-number {
+  background: #03ea04;
+  color: #111;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.tp-meal strong {
+  font-size: 15px;
+}
+
+.tp-meal p {
+  color: #bbb;
+  font-size: 14px;
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+
+.tp-close-btn {
+  width: 100%;
+  padding: 13px;
+  background: #03ea04;
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-top: 23px;
+  cursor: pointer;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+  .tp-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tp-details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tp-membership {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 750px) {
+  .tp-profile {
+    flex-wrap: wrap;
+  }
+
+  .tp-profile-actions {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .tp-member-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .tp-page {
+    padding: 90px 15px 20px;
+  }
+
+  .tp-heading {
+    align-items: flex-start;
+  }
+
+  .tp-heading h1 {
+    font-size: 25px;
+  }
+
+  .tp-profile {
+    padding: 20px;
+  }
+
+  .tp-stats,
+  .tp-details-grid,
+  .tp-membership {
+    grid-template-columns: 1fr;
+  }
+
+  .tp-section {
+    padding: 18px;
+  }
+
+  .tp-members-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .tp-diet-row {
+    grid-template-columns: 1fr;
+  }
+
+  .tp-nutrition-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tp-tabs {
+    overflow-x: auto;
+  }
+
+  .tp-tabs button {
+    white-space: nowrap;
+  }
+
+  .tp-edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tp-full-width {
+    grid-column: auto;
+  }
+
+  .tp-edit-actions {
+    flex-direction: column;
+  }
+
+  .tp-edit-modal,
+  .tp-diet-modal {
+    padding: 18px;
+  }
+}

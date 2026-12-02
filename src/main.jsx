@@ -21,6 +21,7 @@ import ScrollToTop from "./components/ScrollToTop";
 
 // User Profile
 import UserProfile from "./components/UserProfile.jsx";
+import TrainerProfile from "./components/TrainerProfile.jsx";
 
 // Main Website Pages
 import Home from "./pages/App.jsx";
@@ -214,6 +215,8 @@ function AppLayout() {
             path="/user-profile"
             element={<UserProfile />}
           />
+
+          <Route path="/trainer-profile" element={<TrainerProfile />} /> 
 
           {/* PUBLIC TRAINERS PAGE */}
           <Route path="/trainers" element={<Team />} />
