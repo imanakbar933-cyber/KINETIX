@@ -183,3 +183,487 @@
   .search-box { width: 100%; }
   .form-row { flex-direction: column; }
 }
+
+
+/* =========================================
+   ADD CLASS - SEPARATE FULL PAGE
+========================================= */
+
+.add-class-page {
+  animation: addPageFade 0.3s ease;
+}
+
+@keyframes addPageFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HEADER */
+
+.add-screen-header {
+  margin-bottom: 28px;
+}
+
+.back-screen-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  border: none;
+  color: #03ea04;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 0;
+  margin-bottom: 22px;
+  transition: 0.3s;
+}
+
+.back-screen-btn:hover {
+  color: #fff;
+  transform: translateX(-4px);
+}
+
+.add-screen-heading h1 {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 7px;
+}
+
+.add-screen-heading p {
+  color: #9ca3af;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* FORM CARD */
+
+.add-screen-card {
+  max-width: 100%;
+  background: #0a0f0c;
+  border: 1px solid #1f2e24;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.add-screen-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1f2e24;
+  padding-bottom: 22px;
+  margin-bottom: 25px;
+}
+
+.add-screen-card-heading h2 {
+  color: #fff;
+  font-size: 20px;
+  margin: 0 0 7px;
+  font-weight: 700;
+}
+
+.add-screen-card-heading p {
+  color: #9ca3af;
+  font-size: 14px;
+  margin: 0;
+}
+
+.add-screen-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 234, 4, 0.1);
+  color: #03ea04;
+  border: 1px solid rgba(3, 234, 4, 0.2);
+  border-radius: 10px;
+}
+
+/* FORM */
+
+.add-class-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.add-class-form .form-row {
+  display: flex;
+  gap: 22px;
+}
+
+.add-class-form .form-group {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-class-form .form-group label {
+  color: #e5e7eb;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.add-class-form .form-group input,
+.add-class-form .form-group select {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  background: #0f1712;
+  border: 1px solid #26352a;
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: 0.25s;
+}
+
+.add-class-form .form-group input:focus,
+.add-class-form .form-group select:focus {
+  border-color: #03ea04;
+  box-shadow: 0 0 0 3px rgba(3, 234, 4, 0.08);
+}
+
+.add-class-form .form-group input::placeholder {
+  color: #68746b;
+}
+
+.add-class-form .form-group select option {
+  background: #0f1712;
+  color: #fff;
+}
+
+/* ACTION BUTTONS */
+
+.add-screen-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #1f2e24;
+  padding-top: 22px;
+  margin-top: 5px;
+}
+
+.add-screen-actions .btn-primary {
+  min-height: 43px;
+  justify-content: center;
+}
+
+.add-screen-actions .btn-outline {
+  min-height: 43px;
+  justify-content: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .add-screen-card {
+    padding: 20px;
+  }
+
+  .add-class-form .form-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .add-screen-heading h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .add-screen-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .add-screen-actions button {
+    width: 100%;
+  }
+
+  .add-screen-card-heading h2 {
+    font-size: 18px;
+  }
+}
+
+/* =========================================
+   ADD CLASS - COMPACT PROFESSIONAL SCREEN
+========================================= */
+
+.add-class-page {
+  min-height: 100vh;
+  padding: 25px 30px;
+  animation: addPageFade 0.3s ease;
+}
+
+@keyframes addPageFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HEADER */
+
+.add-screen-header {
+  margin-bottom: 22px;
+}
+
+.back-screen-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: #03ea04;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 5px 0;
+  margin-bottom: 18px;
+}
+
+.back-screen-btn:hover {
+  color: white;
+  transform: translateX(-3px);
+}
+
+.add-screen-heading h1 {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 5px;
+}
+
+.add-screen-heading p {
+  color: #9ca3af;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* FORM CARD */
+
+.add-screen-card {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  background: #0a0f0c;
+  border: 1px solid #1f2e24;
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-sizing: border-box;
+}
+
+/* CARD HEADING */
+
+.add-screen-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #1f2e24;
+}
+
+.add-screen-card-heading h2 {
+  color: #fff;
+  font-size: 19px;
+  margin: 0 0 5px;
+  font-weight: 700;
+}
+
+.add-screen-card-heading p {
+  color: #9ca3af;
+  font-size: 13px;
+  margin: 0;
+}
+
+.add-screen-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 234, 4, 0.1);
+  color: #03ea04;
+  border: 1px solid rgba(3, 234, 4, 0.2);
+  border-radius: 9px;
+}
+
+/* FORM LAYOUT */
+
+.add-class-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.add-class-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  width: 100%;
+}
+
+.add-class-form .form-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.add-class-form .form-group label {
+  color: #e5e7eb;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.add-class-form .form-group input,
+.add-class-form .form-group select {
+  width: 100%;
+  height: 43px;
+  box-sizing: border-box;
+  background: #0f1712;
+  border: 1px solid #26352a;
+  border-radius: 7px;
+  padding: 0 12px;
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.add-class-form .form-group input:focus,
+.add-class-form .form-group select:focus {
+  border-color: #03ea04;
+  box-shadow: 0 0 0 2px rgba(3, 234, 4, 0.08);
+}
+
+.add-class-form .form-group input::placeholder {
+  color: #68746b;
+}
+
+.add-class-form .form-group select option {
+  background: #0f1712;
+  color: white;
+}
+
+/* ACTION BUTTONS */
+
+.add-screen-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid #1f2e24;
+  padding-top: 17px;
+  margin-top: 3px;
+}
+
+.add-screen-actions button {
+  min-height: 40px;
+  padding: 0 19px;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .add-class-page {
+    padding: 20px 15px;
+  }
+
+  .add-screen-card {
+    padding: 20px;
+  }
+
+  .add-class-form .form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .add-screen-actions {
+    flex-direction: column-reverse;
+  }
+
+  .add-screen-actions button {
+    width: 100%;
+  }
+}
+
+
+/* =====================================
+   ADD CLASS HEADER ALIGNMENT
+===================================== */
+
+.add-screen-header {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto 22px;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+/* BACK TO SCHEDULE BUTTON */
+
+.back-screen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 10px 16px;
+  margin: 0 0 22px 0;
+
+  background: rgba(3, 234, 4, 0.06);
+  border: 1px solid #03ea04;
+  border-radius: 7px;
+
+  color: #03ea04;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-screen-btn:hover {
+  background: #03ea04;
+  color: #000;
+  box-shadow: 0 0 12px rgba(3, 234, 4, 0.2);
+  transform: translateX(-3px);
+}
+
+/* HEADING LEFT ALIGNMENT */
+
+.add-screen-heading {
+  text-align: left;
+  width: 100%;
+}
+
+.add-screen-heading h1 {
+  text-align: left;
+  margin: 0 0 7px 0;
+}
+
+.add-screen-heading p {
+  text-align: left;
+  margin: 0;
+}

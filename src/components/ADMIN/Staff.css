@@ -819,3 +819,227 @@
     align-items: flex-start;
   }
 }
+
+
+/* =========================================
+   STAFF ROW LAYOUT
+========================================= */
+
+.admin-staff-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.admin-staff-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  width: 100%;
+  min-height: 90px;
+  padding: 15px 22px;
+  background: var(--app-card, #121212);
+  border: 1px solid var(--app-border, #292929);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.admin-staff-card:hover {
+  transform: translateX(3px);
+  border-color: var(--app-accent, #39FF14);
+  box-shadow: 0 3px 15px color-mix(in srgb, var(--app-accent, #39FF14) 12%, transparent);
+}
+
+.admin-card-top {
+  flex: 1 1 230px;
+  min-width: 200px;
+  margin: 0;
+}
+
+.admin-avatar {
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--app-accent, #39FF14) 15%, transparent);
+  color: var(--app-accent, #39FF14);
+  border-color: color-mix(in srgb, var(--app-accent, #39FF14) 35%, transparent);
+}
+
+.admin-staff-name {
+  color: var(--app-text, #fff);
+  font-size: 16px;
+}
+
+.admin-staff-role {
+  color: var(--app-accent, #39FF14);
+}
+
+.admin-staff-info {
+  flex: 1 1 140px;
+  min-width: 100px;
+  margin: 0;
+  color: var(--app-muted, #aaa);
+  font-size: 14px;
+}
+
+.admin-card-footer {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: 18px;
+  margin: 0 0 0 auto;
+}
+
+/* =========================================
+   DYNAMIC THEME COLORS
+========================================= */
+
+.admin-staff-container {
+  background: var(--app-bg, #0B0B0B);
+  color: var(--app-text, #fff);
+}
+
+.admin-page-title,
+.admin-staff-name,
+.admin-staff-name-large,
+.admin-panel-title,
+.admin-form-screen-header h1 {
+  color: var(--app-text, #fff);
+}
+
+.admin-staff-card,
+.admin-detail-header,
+.admin-panel,
+.admin-summary-card,
+.admin-staff-form-panel {
+  background: var(--app-card, #121212);
+  border-color: var(--app-border, #292929);
+}
+
+.admin-staff-role,
+.admin-staff-role-large,
+.admin-crumb-active,
+.admin-tab-btn.active,
+.admin-view-link,
+.admin-btn-back {
+  color: var(--app-accent, #39FF14);
+}
+
+.admin-btn-primary,
+.admin-btn-small {
+  background: var(--app-accent, #39FF14);
+  color: #000;
+}
+
+.admin-btn-primary:hover,
+.admin-btn-small:hover {
+  box-shadow: 0 0 15px color-mix(in srgb, var(--app-accent, #39FF14) 40%, transparent);
+}
+
+.admin-tab-btn.active {
+  border-bottom-color: var(--app-accent, #39FF14);
+}
+
+.admin-search-input,
+.admin-staff-form-panel .admin-form-input,
+.admin-textarea {
+  background: var(--app-bg, #0B0B0B);
+  color: var(--app-text, #fff);
+  border-color: var(--app-border, #333);
+}
+
+.admin-search-input:focus,
+.admin-staff-form-panel .admin-form-input:focus,
+.admin-textarea:focus {
+  border-color: var(--app-accent, #39FF14);
+}
+
+.admin-staff-form-panel h3,
+.admin-summary-card.green h4,
+.admin-summary-card.green .admin-txt-green {
+  color: var(--app-accent, #39FF14);
+}
+
+.admin-avatar-large {
+  background: color-mix(in srgb, var(--app-accent, #39FF14) 15%, transparent);
+  color: var(--app-accent, #39FF14);
+  border-color: var(--app-accent, #39FF14);
+}
+
+/* =========================================
+   LIGHT THEME SUPPORT
+========================================= */
+
+html[data-theme="light"] .admin-staff-container {
+  background: var(--app-bg, #f5f7f5);
+  color: var(--app-text, #171717);
+}
+
+html[data-theme="light"] .admin-staff-card,
+html[data-theme="light"] .admin-detail-header,
+html[data-theme="light"] .admin-panel,
+html[data-theme="light"] .admin-summary-card,
+html[data-theme="light"] .admin-staff-form-panel {
+  background: var(--app-card, #fff);
+  border-color: var(--app-border, #ddd);
+}
+
+html[data-theme="light"] .admin-staff-name,
+html[data-theme="light"] .admin-page-title,
+html[data-theme="light"] .admin-panel-title,
+html[data-theme="light"] .admin-staff-name-large,
+html[data-theme="light"] .admin-form-screen-header h1 {
+  color: var(--app-text, #171717);
+}
+
+html[data-theme="light"] .admin-staff-info,
+html[data-theme="light"] .admin-staff-form-panel label {
+  color: var(--app-muted, #555);
+}
+
+html[data-theme="light"] .admin-staff-form-panel .admin-form-input,
+html[data-theme="light"] .admin-search-input,
+html[data-theme="light"] .admin-textarea {
+  background: var(--app-bg, #f5f7f5);
+  color: var(--app-text, #171717);
+  border-color: var(--app-border, #ddd);
+}
+
+/* =========================================
+   RESPONSIVE STAFF ROWS
+========================================= */
+
+@media (max-width: 900px) {
+  .admin-staff-card {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .admin-card-top {
+    flex: 1 1 100%;
+  }
+
+  .admin-staff-info {
+    flex: 1 1 40%;
+  }
+
+  .admin-card-footer {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 550px) {
+  .admin-staff-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .admin-staff-info {
+    flex: 1 1 100%;
+  }
+
+  .admin-card-footer {
+    width: 100%;
+    justify-content: space-between;
+    margin: 5px 0 0;
+  }
+}
