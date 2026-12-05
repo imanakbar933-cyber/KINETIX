@@ -2006,3 +2006,795 @@
   .up-page .up-meal-detail-panel p { font-size: 13px; }
 }
 
+
+/* =========================================
+   KINETIX USER PROFILE - ATTENDANCE & STREAK
+   Add this file as UserProfileAttendance.css
+========================================= */
+
+.up-streak-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.up-streak-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 19px;
+  background: #222422;
+  border: 1px solid #353835;
+  border-radius: 11px;
+}
+
+.up-streak-card.up-current-streak {
+  background: linear-gradient(115deg, #1e301e, #222422);
+  border-color: #315b31;
+}
+
+.up-streak-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03ea04;
+  background: #03ea041b;
+  border-radius: 10px;
+}
+
+.up-streak-card > div:last-child {
+  min-width: 0;
+}
+
+.up-streak-card span {
+  display: block;
+  color: #c4c9c4;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  margin-bottom: 7px;
+}
+
+.up-streak-card strong {
+  display: block;
+  color: #03ea04;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.up-streak-card strong small {
+  color: #c4c9c4;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.up-attendance-calendar {
+  padding: 22px;
+  background: #222422;
+  border: 1px solid #353835;
+  border-radius: 12px;
+}
+
+.up-calendar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.up-calendar-heading h3 {
+  color: #fff;
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+
+.up-calendar-heading p {
+  color: #c4c9c4;
+  font-size: 13px;
+  margin: 0;
+}
+
+.up-calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.up-calendar-controls strong {
+  min-width: 125px;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+}
+
+.up-calendar-controls button {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03ea04;
+  background: #191b19;
+  border: 1px solid #3b443b;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.up-calendar-controls button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.up-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.up-calendar-weekdays {
+  margin-bottom: 9px;
+}
+
+.up-calendar-weekdays span {
+  color: #aeb5ae;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.up-calendar-day {
+  position: relative;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e8ece8;
+  background: #191b19;
+  border: 1px solid #343934;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.up-calendar-day.is-attended {
+  color: #071007;
+  background: #03ea04;
+  border-color: #03ea04;
+}
+
+.up-calendar-day.is-attended span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  bottom: 5px;
+  border-radius: 50%;
+  background: #071007;
+}
+
+.up-calendar-day.is-today {
+  outline: 2px solid #f5f5f5;
+  outline-offset: 2px;
+}
+
+.up-calendar-day.is-future {
+  color: #737973;
+  opacity: .55;
+}
+
+.up-calendar-empty {
+  min-height: 48px;
+}
+
+.up-calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.up-calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c4c9c4;
+  font-size: 12px;
+}
+
+.up-calendar-legend i {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.legend-attended {
+  background: #03ea04;
+}
+
+.legend-missed {
+  background: #444a44;
+}
+
+.up-attendance-empty {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 18px;
+  padding: 14px;
+  color: #c4c9c4;
+  background: #191b19;
+  border: 1px dashed #465046;
+  border-radius: 9px;
+}
+
+.up-attendance-empty svg {
+  flex-shrink: 0;
+  color: #03ea04;
+  margin-top: 2px;
+}
+
+.up-attendance-empty p {
+  margin: 0;
+  color: #c4c9c4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .up-streak-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .up-attendance-calendar {
+    padding: 15px;
+  }
+
+  .up-calendar-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .up-calendar-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .up-calendar-grid {
+    gap: 5px;
+  }
+
+  .up-calendar-day {
+    min-height: 39px;
+    font-size: 12px;
+  }
+
+  .up-calendar-empty {
+    min-height: 39px;
+  }
+
+  .up-calendar-weekdays span {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   KINETIX USER PROFILE - ATTENDANCE & STREAK
+   Add this file as UserProfileAttendance.css
+========================================= */
+
+.up-streak-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.up-streak-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 19px;
+  background: #222422;
+  border: 1px solid #353835;
+  border-radius: 11px;
+}
+
+.up-streak-card.up-current-streak {
+  background: linear-gradient(115deg, #1e301e, #222422);
+  border-color: #315b31;
+}
+
+.up-streak-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03ea04;
+  background: #03ea041b;
+  border-radius: 10px;
+}
+
+.up-streak-card > div:last-child {
+  min-width: 0;
+}
+
+.up-streak-card span {
+  display: block;
+  color: #c4c9c4;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  margin-bottom: 7px;
+}
+
+.up-streak-card strong {
+  display: block;
+  color: #03ea04;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.up-streak-card strong small {
+  color: #c4c9c4;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.up-attendance-calendar {
+  padding: 22px;
+  background: #222422;
+  border: 1px solid #353835;
+  border-radius: 12px;
+}
+
+.up-calendar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.up-calendar-heading h3 {
+  color: #fff;
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+
+.up-calendar-heading p {
+  color: #c4c9c4;
+  font-size: 13px;
+  margin: 0;
+}
+
+.up-calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.up-calendar-controls strong {
+  min-width: 125px;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+}
+
+.up-calendar-controls button {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03ea04;
+  background: #191b19;
+  border: 1px solid #3b443b;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.up-calendar-controls button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.up-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.up-calendar-weekdays {
+  margin-bottom: 9px;
+}
+
+.up-calendar-weekdays span {
+  color: #aeb5ae;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.up-calendar-day {
+  position: relative;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e8ece8;
+  background: #191b19;
+  border: 1px solid #343934;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.up-calendar-day.is-attended {
+  color: #071007;
+  background: #03ea04;
+  border-color: #03ea04;
+}
+
+.up-calendar-day.is-attended span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  bottom: 5px;
+  border-radius: 50%;
+  background: #071007;
+}
+
+.up-calendar-day.is-today {
+  outline: 2px solid #f5f5f5;
+  outline-offset: 2px;
+}
+
+.up-calendar-day.is-future {
+  color: #737973;
+  opacity: .55;
+}
+
+.up-calendar-empty {
+  min-height: 48px;
+}
+
+.up-calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.up-calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c4c9c4;
+  font-size: 12px;
+}
+
+.up-calendar-legend i {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.legend-attended {
+  background: #03ea04;
+}
+
+.legend-missed {
+  background: #444a44;
+}
+
+.up-attendance-empty {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 18px;
+  padding: 14px;
+  color: #c4c9c4;
+  background: #191b19;
+  border: 1px dashed #465046;
+  border-radius: 9px;
+}
+
+.up-attendance-empty svg {
+  flex-shrink: 0;
+  color: #03ea04;
+  margin-top: 2px;
+}
+
+.up-attendance-empty p {
+  margin: 0;
+  color: #c4c9c4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .up-streak-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .up-attendance-calendar {
+    padding: 15px;
+  }
+
+  .up-calendar-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .up-calendar-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .up-calendar-grid {
+    gap: 5px;
+  }
+
+  .up-calendar-day {
+    min-height: 39px;
+    font-size: 12px;
+  }
+
+  .up-calendar-empty {
+    min-height: 39px;
+  }
+
+  .up-calendar-weekdays span {
+    font-size: 10px;
+  }
+}
+
+
+/* =========================================
+   FULL-PAGE EDIT PROFILE SCREEN
+========================================= */
+
+.up-edit-screen-heading {
+  margin-bottom: 26px;
+}
+
+.up-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 25px;
+  padding: 11px 15px;
+  color: #03ea04;
+  background: #191b19;
+  border: 1px solid #343934;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.up-back-button:hover {
+  background: #03ea0415;
+  border-color: #03ea04;
+}
+
+.up-edit-screen-heading h1 {
+  color: #fff;
+  font-size: 34px;
+  margin: 8px 0;
+}
+
+.up-edit-screen-heading p {
+  color: #c4c9c4;
+  font-size: 15px;
+  margin: 0;
+}
+
+.up-edit-screen-card {
+  max-width: 1050px;
+  padding: 30px;
+  background: #191b19;
+  border: 1px solid #303430;
+  border-radius: 15px;
+}
+
+.up-edit-screen-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 22px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #353835;
+}
+
+.up-edit-screen-card-heading > div > span {
+  color: #03ea04;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.up-edit-screen-card-heading h2 {
+  color: #fff;
+  font-size: 22px;
+  margin: 7px 0 0;
+}
+
+.up-edit-screen-card-heading > svg {
+  color: #03ea04;
+}
+
+.up-edit-screen-form label {
+  display: block;
+  min-width: 0;
+  color: #e4e8e4;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.up-edit-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.up-edit-screen-form input,
+.up-edit-screen-form select {
+  width: 100%;
+  height: 48px;
+  display: block;
+  margin-top: 9px;
+  padding: 0 14px;
+  color: #fff;
+  background: #101210;
+  border: 1px solid #414641;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.up-edit-screen-form input:focus,
+.up-edit-screen-form select:focus {
+  border-color: #03ea04;
+  box-shadow: 0 0 0 2px #03ea0415;
+}
+
+.up-edit-screen-form input[type="date"] {
+  color-scheme: dark;
+}
+
+.up-edit-form-subheading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 30px 0 20px;
+  padding-bottom: 12px;
+  color: #03ea04;
+  border-bottom: 1px solid #353835;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.up-edit-screen-form .up-readonly-note {
+  margin-top: 25px;
+}
+
+.up-edit-screen-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid #353835;
+}
+
+@media (max-width: 650px) {
+  .up-edit-screen-card {
+    padding: 20px 16px;
+  }
+
+  .up-edit-screen-heading h1 {
+    font-size: 28px;
+  }
+
+  .up-edit-form-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .up-edit-screen-actions {
+    flex-direction: column-reverse;
+  }
+
+  .up-edit-screen-actions .up-cancel,
+  .up-edit-screen-actions .up-save {
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   EDIT PROFILE SCREEN - CENTER & FULL WIDTH FIX
+   Add these rules at the VERY END of UserProfile.css
+========================================= */
+
+.up-page.up-edit-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 125px 35px 55px;
+}
+
+.up-edit-page .up-container {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+.up-edit-page .up-edit-screen-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  margin-bottom: 26px;
+}
+
+.up-edit-page .up-edit-screen-heading .up-back-button {
+  margin: 0 0 24px;
+}
+
+.up-edit-page .up-edit-screen-heading .up-overline {
+  display: block;
+  margin: 0 0 2px;
+}
+
+.up-edit-page .up-edit-screen-card {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 30px;
+}
+
+.up-edit-page .up-edit-screen-form {
+  width: 100%;
+}
+
+.up-edit-page .up-edit-form-grid {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+  row-gap: 20px;
+}
+
+@media (max-width: 650px) {
+  .up-page.up-edit-page {
+    padding: 115px 15px 35px;
+  }
+
+  .up-edit-page .up-edit-screen-card {
+    padding: 20px 16px;
+  }
+
+  .up-edit-page .up-edit-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
