@@ -14,6 +14,41 @@
 ===================================================== */
 
 /* =====================================================
+   HIT WRAPPER
+   The wrapper never moves or resizes, so a click always lands.
+   The visible element inside it does all the 3D animation.
+===================================================== */
+
+.hit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 12px;
+  transform-style: preserve-3d;
+}
+
+.hit:focus-visible {
+  outline: 2px solid var(--accent, #03ea04);
+  outline-offset: 3px;
+}
+
+.hit-block {
+  display: flex;
+}
+
+.hit-block > * {
+  width: 100%;
+}
+
+/* =====================================================
    NAVBAR SHELL
 ===================================================== */
 
@@ -47,6 +82,7 @@
   transform-style: preserve-3d;
   transform: rotateX(var(--rx)) rotateY(var(--ry));
   transform-origin: 50% 50%;
+  will-change: transform;
 
   transition:
     transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -206,7 +242,7 @@
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.navbar-logo:hover {
+.hit:hover .navbar-logo {
   transform: translateZ(18px) translateY(-2px);
 }
 
@@ -223,7 +259,7 @@
   transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.navbar-logo:hover .navbar-brand-icon {
+.hit:hover .navbar-logo .navbar-brand-icon {
   transform: rotateY(360deg);
 }
 
@@ -264,8 +300,8 @@
   animation-delay: 0.5s;
 }
 
-.navbar-logo:hover .navbar-brand-icon span {
-  animation-duration: 0.9s;
+.hit:hover .navbar-logo .navbar-brand-icon span {
+  animation: barPulse 0.9s ease-in-out infinite;
 }
 
 .navbar-brand-words {
@@ -362,11 +398,11 @@
   transition: transform 0.7s ease;
 }
 
-.nav-link:hover::before {
+.hit:hover .nav-link::before {
   transform: translateX(130%);
 }
 
-.nav-link:hover {
+.hit:hover .nav-link {
   color: var(--accent, #03ea04);
   background: rgba(var(--accent-rgb, 3, 234, 4), 0.1);
   border-color: rgba(var(--accent-rgb, 3, 234, 4), 0.25);
@@ -376,7 +412,7 @@
     0 0 16px rgba(var(--accent-rgb, 3, 234, 4), 0.15);
 }
 
-.nav-link:active {
+.hit:active .nav-link {
   transform: perspective(600px) translateY(0) translateZ(2px) rotateX(0deg) scale(0.97);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
@@ -395,14 +431,14 @@
   transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.nav-link:hover::after {
+.hit:hover .nav-link::after {
   width: 60%;
 }
 
-.nav-link:focus-visible,
-.theme-toggle-btn:focus-visible,
-.login-nav-button:focus-visible,
-.register-button:focus-visible,
+.hit:focus-visible .nav-link,
+.hit:focus-visible .theme-toggle-btn,
+.hit:focus-visible .login-nav-button,
+.hit:focus-visible .register-button,
 .menu-toggle:focus-visible {
   outline: 2px solid var(--accent, #03ea04);
   outline-offset: 3px;
@@ -451,6 +487,7 @@
 
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
+
 
   box-shadow:
     0 18px 40px rgba(0, 0, 0, 0.4),
@@ -591,7 +628,7 @@
   transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.3);
 }
 
-.theme-toggle-btn:hover {
+.hit:hover .theme-toggle-btn {
   color: var(--accent, #03ea04);
   background: rgba(var(--accent-rgb, 3, 234, 4), 0.12);
   border-color: var(--accent, #03ea04);
@@ -601,11 +638,11 @@
     0 10px 20px rgba(var(--accent-rgb, 3, 234, 4), 0.22);
 }
 
-.theme-toggle-btn:hover svg {
+.hit:hover .theme-toggle-btn svg {
   transform: rotate(180deg) scale(1.1);
 }
 
-.theme-toggle-btn:active {
+.hit:active .theme-toggle-btn {
   transform: translateY(1px) scale(0.96);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
 }
@@ -662,12 +699,12 @@
   transition: transform 0.7s ease;
 }
 
-.login-nav-button:hover::before,
-.register-button:hover::before {
+.hit:hover .login-nav-button::before,
+.hit:hover .register-button::before {
   transform: translateX(130%);
 }
 
-.login-nav-button:hover {
+.hit:hover .login-nav-button {
   color: var(--accent, #03ea04);
   background: rgba(var(--accent-rgb, 3, 234, 4), 0.12);
   box-shadow:
@@ -685,7 +722,7 @@
     0 8px 18px rgba(var(--accent-rgb, 3, 234, 4), 0.25);
 }
 
-.register-button:hover {
+.hit:hover .register-button {
   color: #071007;
   background: color-mix(in srgb, var(--accent, #03ea04) 86%, white);
   box-shadow:
@@ -694,8 +731,8 @@
   transform: translateY(-3px) translateZ(22px);
 }
 
-.login-nav-button:active,
-.register-button:active {
+.hit:active .login-nav-button,
+.hit:active .register-button {
   transform: translateY(3px) translateZ(0);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
 }
@@ -705,7 +742,7 @@
   transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4);
 }
 
-.register-button:hover .join-arrow {
+.hit:hover .register-button .join-arrow {
   transform: translate(3px, -3px) scale(1.15);
 }
 
@@ -734,7 +771,7 @@
 }
 
 .menu-toggle:active {
-  transform: scale(0.92);
+  filter: brightness(0.9);
 }
 
 .menu-toggle span {
@@ -1031,7 +1068,7 @@
 
 .theme-modal-close:hover {
   color: var(--accent);
-  transform: rotate(90deg) scale(1.08);
+  transform: rotate(90deg);
 }
 
 .theme-modal-body {
@@ -1135,14 +1172,14 @@
     transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 
-.theme-mode-card:hover,
+.hit:hover .theme-mode-card,
 .theme-mode-card.selected {
   color: var(--accent);
   border-color: var(--accent);
   background: var(--accent-soft);
 }
 
-.theme-mode-card:hover {
+.hit:hover .theme-mode-card {
   transform: perspective(600px) translateY(-5px) rotateX(10deg);
   box-shadow: 0 14px 22px rgba(0, 0, 0, 0.3);
 }
@@ -1156,7 +1193,7 @@
   transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.5);
 }
 
-.theme-mode-card:hover .mode-icon,
+.hit:hover .theme-mode-card .mode-icon,
 .theme-mode-card.selected .mode-icon {
   transform: scale(1.25) rotate(-10deg);
 }
@@ -1208,13 +1245,13 @@
     transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.5);
 }
 
-.accent-swatch:hover,
+.hit:hover .accent-swatch,
 .accent-swatch.selected {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.accent-swatch:hover {
+.hit:hover .accent-swatch {
   transform: translateY(-4px) scale(1.14) rotate(-4deg);
   box-shadow: 0 10px 16px rgba(0, 0, 0, 0.35);
 }
@@ -1234,7 +1271,7 @@
 }
 
 .accent-custom-swatch:hover {
-  transform: translateY(-4px) scale(1.14) rotate(8deg);
+  box-shadow: 0 10px 16px rgba(0, 0, 0, 0.35);
 }
 
 .accent-custom-swatch input {
@@ -1270,7 +1307,6 @@
 
 .theme-color-control:hover {
   border-color: var(--accent);
-  transform: perspective(700px) translateY(-3px) rotateX(5deg);
   box-shadow: 0 10px 18px rgba(0, 0, 0, 0.25);
 }
 
@@ -1417,14 +1453,14 @@
   box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 55%, black);
 }
 
-.theme-reset-btn:hover,
-.theme-cancel-btn:hover {
+.hit:hover .theme-reset-btn,
+.hit:hover .theme-cancel-btn {
   color: var(--accent);
   border-color: var(--accent);
   transform: translateY(-2px);
 }
 
-.theme-apply-btn:hover {
+.hit:hover .theme-apply-btn {
   filter: brightness(1.08);
   transform: translateY(-3px);
   box-shadow:
@@ -1432,9 +1468,9 @@
     0 12px 22px var(--accent-glow);
 }
 
-.theme-apply-btn:active,
-.theme-reset-btn:active,
-.theme-cancel-btn:active {
+.hit:active .theme-apply-btn,
+.hit:active .theme-reset-btn,
+.hit:active .theme-cancel-btn {
   transform: translateY(2px);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
 }
@@ -1499,6 +1535,7 @@
     padding: 11px 0;
     transform-style: flat;
     transform: none;
+    will-change: auto;
     animation: mobileDrop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
   }
 
@@ -1583,8 +1620,8 @@
     text-align: left;
   }
 
-  .nav-link:hover,
-  .nav-link:active {
+  .hit:hover .nav-link,
+  .hit:active .nav-link {
     transform: translateX(6px);
     box-shadow: none;
   }
@@ -1596,6 +1633,15 @@
   .nav-item-dropdown {
     width: 100%;
     display: block;
+  }
+
+  .navbar-menu .hit {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .navbar-right .hit-auth {
+    display: none;
   }
 
   .dropdown-toggle {
@@ -1676,7 +1722,7 @@
   }
 
   .mobile-auth a:active {
-    transform: scale(0.97);
+    filter: brightness(0.92);
   }
 
   .mobile-auth a:last-child {
@@ -1886,8 +1932,8 @@
     transform: none !important;
   }
 
-  .nav-link:hover,
-  .theme-mode-card:hover,
+  .hit:hover .nav-link,
+  .hit:hover .theme-mode-card,
   .theme-color-control:hover,
   .theme-live-preview:hover .theme-preview-card {
     transform: none !important;
