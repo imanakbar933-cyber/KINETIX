@@ -1,11 +1,10 @@
-
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search, Plus, Eye, Pencil, Trash2,
   ChevronLeft, ChevronRight, Users,
   ArrowLeft, Save, User, CalendarDays,
-  CreditCard, Image as ImageIcon
+  CreditCard, Image as ImageIcon, Filter, RotateCcw
 } from "lucide-react";
 import "./MembersList.css";
 
@@ -27,16 +26,36 @@ const emptyForm = {
   package: "Gold Membership",
   joinDate: "",
   expireDate: "",
-  paid: 0,
-  due: 0,
-  status: "Paid",
+  paid: "",
+  due: "",
+  status: "Unpaid",
   image: ""
 };
+
+const PageHeader = ({ title, subtitle }) => (
+  <div className="members-header">
+    <h1>{title}</h1>
+    <p>{subtitle}</p>
+  </div>
+);
+
+const BackButton = ({ onClick }) => (
+  <button
+    type="button"
+    className="member-back-btn btn-3d"
+    onClick={onClick}
+  >
+    <ArrowLeft size={19} />
+    Back to Members
+  </button>
+);
 
 const MembersList = () => {
   const [members, setMembers] = useState(initialMembers);
   const [searchInput, setSearchInput] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [packageFilter, setPackageFilter] = useState("All");
+  const [statusFilter, setStatusFilter] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
 
   const [screen, setScreen] = useState("list");
@@ -46,8 +65,10 @@ const MembersList = () => {
   const itemsPerPage = 10;
 
   const autoStatus = (paid, due) => {
-    if (Number(paid) > 0 && Number(due) > 0) return "Partial";
-    if (Number(due) === 0 && Number(paid) > 0) return "Paid";
+    const p = Number(paid) || 0;
+    const d = Number(due) || 0;
+    if (p > 0 && d > 0) return "Partial";
+    if (d === 0 && p > 0) return "Paid";
     return "Unpaid";
   };
 
@@ -57,9 +78,23 @@ const MembersList = () => {
     return "not-paid";
   };
 
+  const formatMemberId = (id) => `#${String(id).padStart(4, "0")}`;
+
+  const handleResetFilters = () => {
+    setSearchInput("");
+    setSearchQuery("");
+    setPackageFilter("All");
+    setStatusFilter("All");
+    setCurrentPage(1);
+  };
+
   const handleDelete = (id) => {
     if (window.confirm("Are you sure you want to delete this member?")) {
       setMembers(prev => prev.filter(member => member.id !== id));
+      if (selectedMember?.id === id) {
+        setSelectedMember(null);
+        setScreen("list");
+      }
     }
   };
 
@@ -67,7 +102,7 @@ const MembersList = () => {
     setSelectedMember(null);
     setFormData({
       ...emptyForm,
-      joinDate: new Date().toLocaleDateString(),
+      joinDate: new Date().toLocaleDateString("en-US"),
       image: `https://i.pravatar.cc/150?img=${Math.floor(Math.random() * 50) + 1}`
     });
     setScreen("add");
@@ -87,27 +122,25 @@ const MembersList = () => {
   const handleSaveForm = (e) => {
     e.preventDefault();
 
+    const paidNum = Math.max(0, Number(formData.paid) || 0);
+    const dueNum = Math.max(0, Number(formData.due) || 0);
+
     const cleaned = {
       ...formData,
-      paid: Number(formData.paid) || 0,
-      due: Number(formData.due) || 0
+      name: formData.name.trim(),
+      paid: paidNum,
+      due: dueNum,
+      status: autoStatus(paidNum, dueNum)
     };
 
-    cleaned.status = autoStatus(cleaned.paid, cleaned.due);
-
     if (screen === "add") {
-      setMembers(prev => [
-        { ...cleaned, id: Date.now() },
-        ...prev
-      ]);
-      setCurrentPage(1);
-      setSearchInput("");
-      setSearchQuery("");
+      const nextId =
+        members.length > 0 ? Math.max(...members.map(m => m.id)) + 1 : 1;
+      setMembers(prev => [{ ...cleaned, id: nextId }, ...prev]);
+      handleResetFilters();
     } else {
       setMembers(prev =>
-        prev.map(member =>
-          member.id === cleaned.id ? cleaned : member
-        )
+        prev.map(member => (member.id === cleaned.id ? cleaned : member))
       );
       setSelectedMember(cleaned);
     }
@@ -116,34 +149,34 @@ const MembersList = () => {
   };
 
   const filteredMembers = useMemo(() => {
-    return members.filter(member =>
-      member.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      String(member.id).includes(searchQuery)
-    );
-  }, [members, searchQuery]);
+    const q = searchQuery.trim().toLowerCase();
+
+    return members.filter(member => {
+      const matchesPackage =
+        packageFilter === "All" || member.package === packageFilter;
+      const matchesStatus =
+        statusFilter === "All" || member.status === statusFilter;
+
+      if (!matchesPackage || !matchesStatus) return false;
+      if (!q) return true;
+
+      const formattedId = formatMemberId(member.id).toLowerCase();
+      return (
+        member.name.toLowerCase().includes(q) ||
+        String(member.id).includes(q) ||
+        formattedId.includes(q)
+      );
+    });
+  }, [members, searchQuery, packageFilter, statusFilter]);
 
   const totalPages = Math.max(1, Math.ceil(filteredMembers.length / itemsPerPage));
-  const indexOfLastItem = currentPage * itemsPerPage;
+  const safePage = Math.min(currentPage, totalPages);
+  const indexOfLastItem = safePage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = filteredMembers.slice(indexOfFirstItem, indexOfLastItem);
 
-  const PageHeader = ({ title, subtitle }) => (
-    <div className="members-header">
-      <h1>{title}</h1>
-      <p>{subtitle}</p>
-    </div>
-  );
-
-  const BackButton = () => (
-    <button
-      type="button"
-      className="member-back-btn"
-      onClick={() => setScreen("list")}
-    >
-      <ArrowLeft size={19} />
-      Back to Members
-    </button>
-  );
+  const hasActiveFilters =
+    searchQuery.trim() !== "" || packageFilter !== "All" || statusFilter !== "All";
 
   // ADD AND EDIT PAGE
   if (screen === "add" || screen === "edit") {
@@ -154,7 +187,7 @@ const MembersList = () => {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.25 }}
       >
-        <BackButton />
+        <BackButton onClick={() => setScreen("list")} />
 
         <PageHeader
           title={screen === "add" ? "Add New Member" : "Edit Member"}
@@ -177,7 +210,6 @@ const MembersList = () => {
           </div>
 
           <form onSubmit={handleSaveForm} className="member-form member-full-form">
-
             <div className="form-section-title">
               <User size={19} />
               Personal Information
@@ -185,25 +217,23 @@ const MembersList = () => {
 
             <div className="form-row">
               <div className="form-group">
-                <label>Full Name</label>
+                <label htmlFor="member-name">Full Name</label>
                 <input
+                  id="member-name"
                   required
                   type="text"
                   value={formData.name}
-                  onChange={e =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
+                  onChange={e => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Enter full name"
                 />
               </div>
 
               <div className="form-group">
-                <label>Membership Package</label>
+                <label htmlFor="member-package">Membership Package</label>
                 <select
+                  id="member-package"
                   value={formData.package}
-                  onChange={e =>
-                    setFormData({ ...formData, package: e.target.value })
-                  }
+                  onChange={e => setFormData({ ...formData, package: e.target.value })}
                 >
                   <option value="Gold Membership">Gold Membership</option>
                   <option value="Silver Membership">Silver Membership</option>
@@ -219,27 +249,25 @@ const MembersList = () => {
 
             <div className="form-row">
               <div className="form-group">
-                <label>Joining Date</label>
+                <label htmlFor="member-join-date">Joining Date</label>
                 <input
+                  id="member-join-date"
                   required
                   type="text"
                   value={formData.joinDate}
-                  onChange={e =>
-                    setFormData({ ...formData, joinDate: e.target.value })
-                  }
+                  onChange={e => setFormData({ ...formData, joinDate: e.target.value })}
                   placeholder="MM/DD/YY"
                 />
               </div>
 
               <div className="form-group">
-                <label>Expiry Date</label>
+                <label htmlFor="member-expire-date">Expiry Date</label>
                 <input
+                  id="member-expire-date"
                   required
                   type="text"
                   value={formData.expireDate}
-                  onChange={e =>
-                    setFormData({ ...formData, expireDate: e.target.value })
-                  }
+                  onChange={e => setFormData({ ...formData, expireDate: e.target.value })}
                   placeholder="MM/DD/YY"
                 />
               </div>
@@ -252,28 +280,26 @@ const MembersList = () => {
 
             <div className="form-row">
               <div className="form-group">
-                <label>Paid Amount (PKR)</label>
+                <label htmlFor="member-paid">Paid Amount (PKR)</label>
                 <input
+                  id="member-paid"
                   required
                   type="number"
                   min="0"
                   value={formData.paid}
-                  onChange={e =>
-                    setFormData({ ...formData, paid: e.target.value })
-                  }
+                  onChange={e => setFormData({ ...formData, paid: e.target.value })}
                 />
               </div>
 
               <div className="form-group">
-                <label>Due Amount (PKR)</label>
+                <label htmlFor="member-due">Due Amount (PKR)</label>
                 <input
+                  id="member-due"
                   required
                   type="number"
                   min="0"
                   value={formData.due}
-                  onChange={e =>
-                    setFormData({ ...formData, due: e.target.value })
-                  }
+                  onChange={e => setFormData({ ...formData, due: e.target.value })}
                 />
               </div>
             </div>
@@ -284,14 +310,13 @@ const MembersList = () => {
             </div>
 
             <div className="form-group">
-              <label>Photo URL</label>
+              <label htmlFor="member-image">Photo URL</label>
               <input
+                id="member-image"
                 required
                 type="url"
                 value={formData.image}
-                onChange={e =>
-                  setFormData({ ...formData, image: e.target.value })
-                }
+                onChange={e => setFormData({ ...formData, image: e.target.value })}
                 placeholder="Enter image URL"
               />
             </div>
@@ -299,13 +324,13 @@ const MembersList = () => {
             <div className="member-form-actions">
               <button
                 type="button"
-                className="btn-outline"
+                className="btn-outline btn-3d-dark"
                 onClick={() => setScreen("list")}
               >
                 Cancel
               </button>
 
-              <button type="submit" className="btn-primary">
+              <button type="submit" className="btn-primary btn-3d">
                 <Save size={18} />
                 {screen === "add" ? "Save Member" : "Update Member"}
               </button>
@@ -318,9 +343,8 @@ const MembersList = () => {
 
   // VIEW MEMBER PAGE
   if (screen === "view" && selectedMember) {
-    const memberIndex = members.findIndex(
-      member => member.id === selectedMember.id
-    );
+    const paidAmount = Number(selectedMember.paid) || 0;
+    const dueAmount = Number(selectedMember.due) || 0;
 
     return (
       <motion.div
@@ -329,7 +353,7 @@ const MembersList = () => {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.25 }}
       >
-        <BackButton />
+        <BackButton onClick={() => setScreen("list")} />
 
         <PageHeader
           title="Member Details"
@@ -350,7 +374,8 @@ const MembersList = () => {
             </div>
 
             <button
-              className="member-detail-edit-btn"
+              type="button"
+              className="member-detail-edit-btn btn-3d"
               onClick={() => handleEditClick(selectedMember)}
             >
               <Pencil size={18} />
@@ -361,7 +386,7 @@ const MembersList = () => {
           <div className="member-detail-grid">
             <div className="member-detail-card">
               <span>Member ID</span>
-              <strong>#{String(memberIndex + 1).padStart(4, "0")}</strong>
+              <strong>{formatMemberId(selectedMember.id)}</strong>
             </div>
 
             <div className="member-detail-card">
@@ -382,23 +407,28 @@ const MembersList = () => {
             <div className="member-detail-card">
               <span>Paid Amount</span>
               <strong className="text-green">
-                PKR {Number(selectedMember.paid).toLocaleString()}
+                PKR {paidAmount.toLocaleString()}
               </strong>
             </div>
 
             <div className="member-detail-card">
               <span>Due Amount</span>
-              <strong className={selectedMember.due > 0 ? "text-red" : "text-green"}>
-                PKR {Number(selectedMember.due).toLocaleString()}
+              <strong className={dueAmount > 0 ? "text-red" : "text-green"}>
+                PKR {dueAmount.toLocaleString()}
               </strong>
             </div>
 
             <div className="member-detail-card">
               <span>Payment Status</span>
-              <strong className={
-                selectedMember.status === "Paid" ? "text-green" :
-                selectedMember.status === "Partial" ? "text-yellow" : "text-red"
-              }>
+              <strong
+                className={
+                  selectedMember.status === "Paid"
+                    ? "text-green"
+                    : selectedMember.status === "Partial"
+                    ? "text-yellow"
+                    : "text-red"
+                }
+              >
                 {selectedMember.status}
               </strong>
             </div>
@@ -406,7 +436,7 @@ const MembersList = () => {
             <div className="member-detail-card">
               <span>Total Membership Fee</span>
               <strong>
-                PKR {(Number(selectedMember.paid) + Number(selectedMember.due)).toLocaleString()}
+                PKR {(paidAmount + dueAmount).toLocaleString()}
               </strong>
             </div>
           </div>
@@ -434,7 +464,7 @@ const MembersList = () => {
 
           <input
             type="text"
-            placeholder="Search by name or ID"
+            placeholder="Search by name or ID (e.g. #0001)"
             value={searchInput}
             onChange={e => {
               setSearchInput(e.target.value);
@@ -444,7 +474,8 @@ const MembersList = () => {
           />
 
           <button
-            className="search-btn"
+            type="button"
+            className="search-btn btn-3d-dark"
             onClick={() => {
               setSearchQuery(searchInput);
               setCurrentPage(1);
@@ -454,10 +485,67 @@ const MembersList = () => {
           </button>
         </div>
 
-        <button className="add-member-btn" onClick={handleAddClick}>
+        <button type="button" className="add-member-btn btn-3d" onClick={handleAddClick}>
           <Plus size={19} />
           Add Member
         </button>
+      </div>
+
+      {/* FIELD-BASED DATA EXTRACTOR / FILTER BAR */}
+      <div className="member-filter-bar">
+        <div className="filter-label">
+          <Filter size={17} />
+          <span>Filter by Field:</span>
+        </div>
+
+        <div className="filter-controls">
+          <div className="filter-select-group">
+            <label htmlFor="filter-package">Package</label>
+            <select
+              id="filter-package"
+              className="filter-select"
+              value={packageFilter}
+              onChange={e => {
+                setPackageFilter(e.target.value);
+                setCurrentPage(1);
+              }}
+            >
+              <option value="All">All Packages</option>
+              <option value="Gold Membership">Gold Membership</option>
+              <option value="Silver Membership">Silver Membership</option>
+              <option value="Platinum Membership">Platinum Membership</option>
+            </select>
+          </div>
+
+          <div className="filter-select-group">
+            <label htmlFor="filter-status">Status</label>
+            <select
+              id="filter-status"
+              className="filter-select"
+              value={statusFilter}
+              onChange={e => {
+                setStatusFilter(e.target.value);
+                setCurrentPage(1);
+              }}
+            >
+              <option value="All">All Statuses</option>
+              <option value="Paid">Paid</option>
+              <option value="Partial">Partial</option>
+              <option value="Unpaid">Unpaid</option>
+            </select>
+          </div>
+
+          {hasActiveFilters && (
+            <button
+              type="button"
+              className="reset-filter-btn btn-3d-dark"
+              onClick={handleResetFilters}
+            >
+              <RotateCcw size={15} />
+              Reset
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="table-wrapper">
@@ -479,10 +567,9 @@ const MembersList = () => {
           </thead>
 
           <tbody>
-            <AnimatePresence mode="popLayout">
+            <AnimatePresence>
               {currentItems.map((member, index) => {
                 const srNo = indexOfFirstItem + index + 1;
-                const sequenceId = `#${String(srNo).padStart(4, "0")}`;
 
                 return (
                   <motion.tr
@@ -490,7 +577,7 @@ const MembersList = () => {
                     className="table-row"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
+                    exit={{ opacity: 0 }}
                     transition={{ duration: 0.2, delay: index * 0.02 }}
                   >
                     <td className="srno-cell">{srNo}</td>
@@ -504,15 +591,15 @@ const MembersList = () => {
                     </td>
 
                     <td className="member-name">{member.name}</td>
-                    <td className="member-id">{sequenceId}</td>
+                    <td className="member-id">{formatMemberId(member.id)}</td>
                     <td>{member.package}</td>
                     <td>{member.joinDate}</td>
                     <td>{member.expireDate}</td>
                     <td className="text-green">
-                      PKR {Number(member.paid).toLocaleString()}
+                      PKR {(Number(member.paid) || 0).toLocaleString()}
                     </td>
-                    <td className={member.due > 0 ? "text-red" : ""}>
-                      PKR {Number(member.due).toLocaleString()}
+                    <td className={(Number(member.due) || 0) > 0 ? "text-red" : ""}>
+                      PKR {(Number(member.due) || 0).toLocaleString()}
                     </td>
 
                     <td>
@@ -524,7 +611,8 @@ const MembersList = () => {
                     <td>
                       <div className="action-buttons">
                         <button
-                          className="action-btn view"
+                          type="button"
+                          className="action-btn view btn-3d-icon"
                           title="View Member"
                           onClick={() => handleViewClick(member)}
                         >
@@ -532,7 +620,8 @@ const MembersList = () => {
                         </button>
 
                         <button
-                          className="action-btn edit"
+                          type="button"
+                          className="action-btn edit btn-3d-icon"
                           title="Edit Member"
                           onClick={() => handleEditClick(member)}
                         >
@@ -540,7 +629,8 @@ const MembersList = () => {
                         </button>
 
                         <button
-                          className="action-btn delete"
+                          type="button"
+                          className="action-btn delete btn-3d-icon"
                           title="Delete Member"
                           onClick={() => handleDelete(member.id)}
                         >
@@ -557,7 +647,7 @@ const MembersList = () => {
               <tr>
                 <td colSpan="11" className="empty-state">
                   <Users size={32} />
-                  <p>No members found matching your search.</p>
+                  <p>No members found matching your search or filter criteria.</p>
                 </td>
               </tr>
             )}
@@ -575,9 +665,10 @@ const MembersList = () => {
 
           <div className="pagination-controls">
             <button
-              className="page-btn nav"
+              type="button"
+              className="page-btn nav btn-3d-dark"
               onClick={() => setCurrentPage(p => Math.max(p - 1, 1))}
-              disabled={currentPage === 1}
+              disabled={safePage === 1}
             >
               <ChevronLeft size={17} />
             </button>
@@ -585,7 +676,8 @@ const MembersList = () => {
             {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => (
               <button
                 key={n}
-                className={`page-btn ${currentPage === n ? "active" : ""}`}
+                type="button"
+                className={`page-btn btn-3d-dark ${safePage === n ? "active" : ""}`}
                 onClick={() => setCurrentPage(n)}
               >
                 {n}
@@ -593,9 +685,10 @@ const MembersList = () => {
             ))}
 
             <button
-              className="page-btn nav"
+              type="button"
+              className="page-btn nav btn-3d-dark"
               onClick={() => setCurrentPage(p => Math.min(p + 1, totalPages))}
-              disabled={currentPage === totalPages}
+              disabled={safePage === totalPages}
             >
               <ChevronRight size={17} />
             </button>

@@ -1659,3 +1659,173 @@
   }
 }
 
+
+.workout-page :is(
+  .primary-green-btn, .secondary-green-btn, .cancel-btn, .back-btn,
+  .edit-workout-btn, .delete-workout-btn, .footer-assign-btn,
+  .day-plan-button, .remove-assignment, .remove-exercise-btn,
+  .day-tab, .assign-member-option
+) {
+  --edge: #0c100c;
+  --edge-h: 4px;
+  --glow: transparent;
+
+  position: relative;
+  box-shadow:
+    0 var(--edge-h) 0 var(--edge),
+    0 calc(var(--edge-h) * 2) 16px var(--glow);
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.3),
+    box-shadow 0.22s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.workout-page :is(
+  .primary-green-btn, .secondary-green-btn, .cancel-btn, .back-btn,
+  .edit-workout-btn, .delete-workout-btn, .footer-assign-btn,
+  .day-plan-button, .remove-assignment, .remove-exercise-btn,
+  .day-tab, .assign-member-option
+)::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 12px;
+}
+
+.workout-page :is(
+  .primary-green-btn, .secondary-green-btn, .cancel-btn, .back-btn,
+  .edit-workout-btn, .delete-workout-btn, .footer-assign-btn,
+  .day-plan-button, .remove-assignment, .remove-exercise-btn,
+  .day-tab, .assign-member-option
+):not(:disabled):hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 calc(var(--edge-h) + 3px) 0 var(--edge),
+    0 calc(var(--edge-h) * 3) 24px var(--glow);
+}
+
+.workout-page :is(
+  .primary-green-btn, .secondary-green-btn, .cancel-btn, .back-btn,
+  .edit-workout-btn, .delete-workout-btn, .footer-assign-btn,
+  .day-plan-button, .remove-assignment, .remove-exercise-btn,
+  .day-tab, .assign-member-option
+):not(:disabled):active {
+  transform: translateY(calc(var(--edge-h) - 1px));
+  box-shadow: 0 1px 0 var(--edge), 0 3px 8px var(--glow);
+}
+
+/* disabled buttons stay flat */
+.workout-page :is(.primary-green-btn, .secondary-green-btn, .assign-member-option):disabled {
+  box-shadow: 0 2px 0 var(--edge);
+}
+
+/* ---- thickness colour of each button ---- */
+
+.workout-page .primary-green-btn {
+  --edge: #028a03;
+  --glow: rgba(3, 234, 4, 0.3);
+}
+
+.workout-page .primary-green-btn:hover:not(:disabled) {
+  background: #5dff5e;
+}
+
+.workout-page .secondary-green-btn,
+.workout-page .edit-workout-btn,
+.workout-page .footer-assign-btn {
+  --edge: #0d5a0e;
+  --glow: rgba(3, 234, 4, 0.18);
+}
+
+.workout-page .secondary-green-btn:hover:not(:disabled),
+.workout-page .edit-workout-btn:hover:not(:disabled),
+.workout-page .footer-assign-btn:hover:not(:disabled) {
+  --edge: #028a03;
+  --glow: rgba(3, 234, 4, 0.32);
+}
+
+.workout-page .delete-workout-btn,
+.workout-page .remove-assignment,
+.workout-page .remove-exercise-btn {
+  --edge: #5a1d1d;
+  --glow: rgba(255, 85, 85, 0.18);
+}
+
+.workout-page .delete-workout-btn:hover:not(:disabled),
+.workout-page .remove-assignment:hover:not(:disabled) {
+  --edge: #7a2222;
+  --glow: rgba(255, 85, 85, 0.3);
+}
+
+.workout-page .remove-exercise-btn {
+  --edge-h: 3px;
+}
+
+.workout-page .edit-workout-btn,
+.workout-page .delete-workout-btn {
+  --edge-h: 3px;
+}
+
+.workout-page .cancel-btn { --edge: #121712; }
+.workout-page .back-btn {
+  --edge: #0c100c;
+  --edge-h: 3px;
+}
+.workout-page .back-btn:hover:not(:disabled) {
+  --edge: #0d5a0e;
+  --glow: rgba(3, 234, 4, 0.2);
+}
+
+.workout-page .day-plan-button {
+  --edge: #0e130e;
+  --edge-h: 3px;
+}
+.workout-page .day-plan-button.active,
+.workout-page .day-plan-button:hover:not(:disabled) {
+  --edge: #0d5a0e;
+  --glow: rgba(3, 234, 4, 0.2);
+}
+
+/* cards that behave like buttons: a little 3D tilt as well */
+.workout-page .day-tab {
+  --edge: #0b0f0b;
+  --edge-h: 5px;
+}
+
+.workout-page .day-tab:hover:not(:disabled) {
+  transform: perspective(700px) translateY(-4px) rotateX(5deg);
+  --edge: #0d5a0e;
+  --glow: rgba(3, 234, 4, 0.2);
+}
+
+.workout-page .day-tab:active:not(:disabled) {
+  transform: translateY(calc(var(--edge-h) - 1px));
+}
+
+.workout-page .day-tab.active {
+  --edge: #0d6a0e;
+  --glow: rgba(3, 234, 4, 0.3);
+}
+
+.workout-page .assign-member-option {
+  --edge: #0b0f0b;
+  --edge-h: 3px;
+}
+
+.workout-page .assign-member-option:hover:not(:disabled),
+.workout-page .assign-member-option.selected {
+  --edge: #0d5a0e;
+  --glow: rgba(3, 234, 4, 0.2);
+}
+
+.workout-page .assign-member-option.already-assigned {
+  box-shadow: 0 2px 0 #0b1a0c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workout-page * {
+    transition-duration: 0.01ms !important;
+  }
+}

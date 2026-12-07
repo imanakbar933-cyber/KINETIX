@@ -439,3 +439,95 @@
     width: 100%;
   }
 }
+
+
+.exlib-container :is(
+  .exlib-add-btn, .exlib-tabs button, .exlib-view-btn,
+  .exlib-back-btn, .exlib-cancel-btn, .exlib-save-btn
+) {
+  --edge: #0c100c;
+  --edge-h: 4px;
+  --glow: transparent;
+
+  position: relative;
+  box-shadow:
+    0 var(--edge-h) 0 var(--edge),
+    0 calc(var(--edge-h) * 2) 16px var(--glow);
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.3),
+    box-shadow 0.22s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.exlib-container :is(
+  .exlib-add-btn, .exlib-tabs button, .exlib-view-btn,
+  .exlib-back-btn, .exlib-cancel-btn, .exlib-save-btn
+)::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 12px;
+}
+
+.exlib-container :is(
+  .exlib-add-btn, .exlib-tabs button, .exlib-view-btn,
+  .exlib-back-btn, .exlib-cancel-btn, .exlib-save-btn
+):hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 calc(var(--edge-h) + 3px) 0 var(--edge),
+    0 calc(var(--edge-h) * 3) 24px var(--glow);
+}
+
+.exlib-container :is(
+  .exlib-add-btn, .exlib-tabs button, .exlib-view-btn,
+  .exlib-back-btn, .exlib-cancel-btn, .exlib-save-btn
+):active {
+  transform: translateY(calc(var(--edge-h) - 1px));
+  box-shadow: 0 1px 0 var(--edge), 0 3px 8px var(--glow);
+}
+
+/* ---- thickness colour of each button ---- */
+
+.exlib-container .exlib-add-btn,
+.exlib-container .exlib-save-btn {
+  --edge: #028a03;
+  --glow: rgba(3, 234, 4, 0.3);
+}
+
+.exlib-container .exlib-tabs button {
+  --edge: #0e130e;
+  --edge-h: 3px;
+}
+
+.exlib-container .exlib-tabs button:hover,
+.exlib-container .exlib-tabs button.active {
+  --edge: #028a03;
+  --glow: rgba(3, 234, 4, 0.25);
+}
+
+.exlib-container .exlib-view-btn,
+.exlib-container .exlib-back-btn {
+  --edge: #0d5a0e;
+  --edge-h: 3px;
+  --glow: rgba(3, 234, 4, 0.12);
+}
+
+.exlib-container .exlib-view-btn:hover,
+.exlib-container .exlib-back-btn:hover {
+  --edge: #028a03;
+  --glow: rgba(3, 234, 4, 0.3);
+}
+
+.exlib-container .exlib-cancel-btn {
+  --edge: #1a201a;
+  --edge-h: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exlib-container * {
+    transition-duration: 0.01ms !important;
+  }
+}
