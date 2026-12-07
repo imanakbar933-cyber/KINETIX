@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import "./Staff.css";
 
@@ -162,6 +161,52 @@ const emptyForm = {
   status: "Active",
   salary: 30000,
 };
+
+function StatusIcon({ status }) {
+  const normalized = (status || "").toLowerCase();
+  const title = status || "Status";
+
+  if (normalized === "active") {
+    return (
+      <span className="admin-status-icon active" title={title} aria-label={title}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+      </span>
+    );
+  }
+
+  if (normalized === "leave") {
+    return (
+      <span className="admin-status-icon leave" title={title} aria-label={title}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+      </span>
+    );
+  }
+
+  return (
+    <span className="admin-status-icon inactive" title={title} aria-label={title}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="15" y1="9" x2="9" y2="15" />
+        <line x1="9" y1="9" x2="15" y2="15" />
+      </svg>
+    </span>
+  );
+}
+
+function ViewEyeIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
 
 export default function Staff() {
   const [staffList, setStaffList] = useState(initialStaff);
@@ -331,25 +376,15 @@ export default function Staff() {
         <div className="admin-staff-form-screen">
 
           <div className="admin-form-screen-header">
-  <button
-    className="admin-btn-secondary admin-form-back-btn"
-    onClick={() => setFormScreen(false)}
-  >
-    ← Back
-  </button>
+            <button
+              type="button"
+              className="admin-btn-secondary admin-btn-3d-dark admin-form-back-btn"
+              onClick={() => setFormScreen(false)}
+            >
+              ← Back
+            </button>
 
-  <div className="admin-form-heading">
-    <h1>{editingId ? "Edit Staff Details" : "Add New Staff"}</h1>
-    <p>
-      {editingId
-        ? "Update employee information and job details."
-        : "Fill in the information to register a new employee."}
-    </p>
-  </div>
-</div>
-
-          {/* <div className="admin-form-screen-header">
-            <div>
+            <div className="admin-form-heading">
               <h1>{editingId ? "Edit Staff Details" : "Add New Staff"}</h1>
               <p>
                 {editingId
@@ -357,14 +392,7 @@ export default function Staff() {
                   : "Fill in the information to register a new employee."}
               </p>
             </div>
-
-            <button
-              className="admin-btn-secondary"
-              onClick={() => setFormScreen(false)}
-            >
-              ← Back
-            </button>
-          </div> */}
+          </div>
 
           <div className="admin-staff-form-panel">
 
@@ -464,15 +492,17 @@ export default function Staff() {
 
             <div className="admin-form-screen-actions">
               <button
+                type="button"
                 onClick={saveForm}
-                className="admin-btn-primary"
+                className="admin-btn-primary admin-btn-3d"
               >
                 {editingId ? "Update Staff" : "Save Staff"}
               </button>
 
               <button
+                type="button"
                 onClick={() => setFormScreen(false)}
-                className="admin-btn-secondary"
+                className="admin-btn-secondary admin-btn-3d-dark"
               >
                 Cancel
               </button>
@@ -490,7 +520,7 @@ export default function Staff() {
               <div className="admin-list-header">
                 <h1 className="admin-page-title">Staff Management</h1>
 
-                <button onClick={openAdd} className="admin-btn-primary">
+                <button type="button" onClick={openAdd} className="admin-btn-primary admin-btn-3d">
                   + Add New Staff
                 </button>
               </div>
@@ -535,10 +565,14 @@ export default function Staff() {
                       </p>
 
                       <div className="admin-card-footer">
-                        <span className={`admin-badge ${s.status.toLowerCase()}`}>
-                          {s.status}
+                        <StatusIcon status={s.status} />
+                        <span
+                          className="admin-view-icon-btn admin-btn-3d-dark"
+                          title="View Details"
+                          aria-label="View Details"
+                        >
+                          <ViewEyeIcon />
                         </span>
-                        <span className="admin-view-link">View →</span>
                       </div>
                     </div>
                   ))}
@@ -558,7 +592,7 @@ export default function Staff() {
 
           {selectedStaff && (
             <>
-              <button onClick={backToList} className="admin-btn-back">
+              <button type="button" onClick={backToList} className="admin-btn-back admin-btn-3d-dark">
                 ← Back to Staff List
               </button>
 
@@ -583,15 +617,17 @@ export default function Staff() {
 
                 <div className="admin-detail-actions">
                   <button
+                    type="button"
                     onClick={() => openEdit(selectedStaff)}
-                    className="admin-btn-secondary"
+                    className="admin-btn-secondary admin-btn-3d-dark"
                   >
                     ✏️ Edit
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => deleteStaff(selectedStaff.id)}
-                    className="admin-btn-danger"
+                    className="admin-btn-danger admin-btn-3d-danger"
                   >
                     🗑 Delete
                   </button>
@@ -601,9 +637,10 @@ export default function Staff() {
               <div className="admin-tabs">
                 {["overview", "attendance", "salary", "notes"].map((t) => (
                   <button
+                    type="button"
                     key={t}
                     onClick={() => setActiveTab(t)}
-                    className={`admin-tab-btn ${activeTab === t ? "active" : ""}`}
+                    className={`admin-tab-btn admin-btn-3d-dark ${activeTab === t ? "active" : ""}`}
                   >
                     {t.charAt(0).toUpperCase() + t.slice(1)}
                   </button>
@@ -758,8 +795,9 @@ function SalaryPanel({ staff, onMarkPaid, onAddPayment }) {
         </h3>
 
         <button
+          type="button"
           onClick={() => setShowForm(!showForm)}
-          className="admin-btn-primary"
+          className="admin-btn-primary admin-btn-3d"
         >
           + Send / Add Payment
         </button>
@@ -802,13 +840,14 @@ function SalaryPanel({ staff, onMarkPaid, onAddPayment }) {
           </div>
 
           <div className="admin-modal-actions" style={{ marginTop: "10px" }}>
-            <button onClick={submit} className="admin-btn-primary">
+            <button type="button" onClick={submit} className="admin-btn-primary admin-btn-3d">
               Save Payment
             </button>
 
             <button
+              type="button"
               onClick={() => setShowForm(false)}
-              className="admin-btn-secondary"
+              className="admin-btn-secondary admin-btn-3d-dark"
             >
               Cancel
             </button>
@@ -842,8 +881,9 @@ function SalaryPanel({ staff, onMarkPaid, onAddPayment }) {
                 <td>
                   {!h.paid && (
                     <button
+                      type="button"
                       onClick={() => onMarkPaid(i)}
-                      className="admin-btn-small"
+                      className="admin-btn-small admin-btn-3d"
                     >
                       Mark Paid
                     </button>
@@ -904,7 +944,7 @@ function NotesPanel({ staff, onAddNote }) {
             <option value="danger">Alert (Red)</option>
           </select>
 
-          <button onClick={submit} className="admin-btn-primary">
+          <button type="button" onClick={submit} className="admin-btn-primary admin-btn-3d">
             Send Note
           </button>
         </div>

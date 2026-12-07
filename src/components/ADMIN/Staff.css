@@ -1,4 +1,3 @@
-
 /* ============================================================
    KINETIX STAFF MANAGEMENT
 ============================================================ */
@@ -120,6 +119,105 @@
   text-decoration: underline;
 }
 
+/* ============================================================
+   3D BUTTON EFFECTS
+============================================================ */
+
+.admin-staff-container .admin-btn-3d {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--app-accent, #39FF14) 85%, #ffffff 15%) 0%,
+    var(--app-accent, #39FF14) 100%
+  ) !important;
+  color: #051107 !important;
+  border: 1px solid color-mix(in srgb, var(--app-accent, #39FF14) 70%, #ffffff 30%) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    0 5px 0 color-mix(in srgb, var(--app-accent, #39FF14) 42%, #000000 58%),
+    0 10px 18px color-mix(in srgb, var(--app-accent, #39FF14) 28%, transparent) !important;
+  transform: translateY(0);
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    box-shadow 0.14s ease,
+    filter 0.2s ease !important;
+}
+
+.admin-staff-container .admin-btn-3d:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    0 7px 0 color-mix(in srgb, var(--app-accent, #39FF14) 36%, #000000 64%),
+    0 14px 24px color-mix(in srgb, var(--app-accent, #39FF14) 40%, transparent) !important;
+}
+
+.admin-staff-container .admin-btn-3d:active {
+  transform: translateY(4px) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    0 1px 0 color-mix(in srgb, var(--app-accent, #39FF14) 36%, #000000 64%),
+    0 3px 8px color-mix(in srgb, var(--app-accent, #39FF14) 20%, transparent) !important;
+}
+
+.admin-staff-container .admin-btn-3d-dark {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 0 #050806,
+    0 7px 14px rgba(0, 0, 0, 0.42);
+  transform: translateY(0);
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    box-shadow 0.14s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.admin-staff-container .admin-btn-3d-dark:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 0 #030504,
+    0 10px 18px rgba(0, 0, 0, 0.55);
+}
+
+.admin-staff-container .admin-btn-3d-dark:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 #030504,
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.admin-staff-container .admin-btn-3d-danger {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 0 #5c1111,
+    0 8px 16px rgba(239, 68, 68, 0.25);
+  transform: translateY(0);
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    box-shadow 0.14s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.admin-staff-container .admin-btn-3d-danger:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 6px 0 #450b0b,
+    0 12px 20px rgba(239, 68, 68, 0.38);
+}
+
+.admin-staff-container .admin-btn-3d-danger:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 #450b0b,
+    0 2px 6px rgba(239, 68, 68, 0.2);
+}
+
 /* Search */
 
 .admin-search-bar {
@@ -214,6 +312,55 @@
   justify-content: space-between;
   align-items: center;
   margin-top: 16px;
+}
+
+/* Status & View Icons (Row / Card) */
+
+.admin-status-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-status-icon.active {
+  background: rgba(57, 255, 20, 0.14);
+  color: var(--app-accent, #39FF14);
+  border: 1px solid rgba(57, 255, 20, 0.35);
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.16);
+}
+
+.admin-status-icon.leave {
+  background: rgba(250, 204, 21, 0.14);
+  color: #FACC15;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.admin-status-icon.inactive {
+  background: rgba(239, 68, 68, 0.14);
+  color: #EF4444;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.admin-view-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #171717;
+  border: 1px solid rgba(57, 255, 20, 0.35);
+  color: var(--app-accent, #39FF14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-staff-card:hover .admin-view-icon-btn {
+  background: var(--app-accent, #39FF14);
+  color: #051107;
 }
 
 .admin-badge {
@@ -311,27 +458,29 @@
   gap: 12px;
   border-bottom: 1px solid #222;
   margin-bottom: 20px;
+  padding-bottom: 8px;
 }
 
 .admin-tab-btn {
-  background: transparent;
-  border: none;
+  background: #141414;
+  border: 1px solid #262626;
+  border-radius: 7px;
   color: #888;
-  padding: 12px 17px;
+  padding: 10px 17px;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  border-bottom: 2px solid transparent;
-  transition: 0.3s;
 }
 
 .admin-tab-btn:hover {
   color: #FFF;
+  border-color: #3a3a3a;
 }
 
 .admin-tab-btn.active {
   color: #39FF14;
-  border-bottom-color: #39FF14;
+  border-color: #39FF14;
+  background: rgba(57, 255, 20, 0.08);
 }
 
 /* Panels */
@@ -542,20 +691,25 @@
 
 .admin-form-screen-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 25px;
   margin-bottom: 25px;
 }
 
-.admin-form-screen-header h1 {
+.admin-form-back-btn {
+  flex-shrink: 0;
+  min-width: 105px;
+}
+
+.admin-form-heading h1 {
   color: #FFF;
   font-size: 28px;
   font-weight: 750;
   margin: 0 0 8px;
 }
 
-.admin-form-screen-header p {
+.admin-form-heading p {
   color: #999;
   font-size: 15px;
   margin: 0;
@@ -692,135 +846,6 @@
   margin: 0;
 }
 
-/* Responsive */
-
-@media (max-width: 768px) {
-  .admin-staff-container {
-    padding: 16px;
-  }
-
-  .admin-overview-grid,
-  .admin-summary-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-detail-header {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .admin-detail-actions {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .admin-tabs {
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-
-  .admin-form-screen-header {
-    align-items: flex-start;
-  }
-
-  .admin-form-screen-header h1 {
-    font-size: 23px;
-  }
-
-  .admin-staff-form-panel {
-    padding: 20px;
-  }
-
-  .admin-staff-form-panel .admin-form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-form-screen-actions {
-    flex-direction: column;
-  }
-
-  .admin-form-screen-actions button {
-    width: 100%;
-  }
-
-  .admin-salary-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .admin-note-actions {
-    flex-wrap: wrap;
-  }
-}
-
-@media (max-width: 480px) {
-  .admin-list-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .admin-list-header button {
-    width: 100%;
-  }
-
-  .admin-staff-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-form-screen-header {
-    flex-direction: column;
-  }
-
-  .admin-form-screen-header button {
-    width: 100%;
-  }
-}
-
-.admin-form-screen-header {
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-start;
-  gap: 25px;
-  margin-bottom: 25px;
-}
-
-.admin-form-back-btn {
-  flex-shrink: 0;
-  min-width: 105px;
-}
-
-.admin-form-heading h1 {
-  color: #FFF;
-  font-size: 28px;
-  font-weight: 750;
-  margin: 0 0 8px;
-}
-
-.admin-form-heading p {
-  color: #999;
-  font-size: 15px;
-  margin: 0;
-}
-
-@media (max-width: 768px) {
-  .admin-form-screen-header {
-    gap: 15px;
-  }
-
-  .admin-form-heading h1 {
-    font-size: 23px;
-  }
-}
-
-@media (max-width: 480px) {
-  .admin-form-screen-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-
 /* =========================================
    STAFF ROW LAYOUT
 ========================================= */
@@ -885,7 +910,7 @@
 .admin-card-footer {
   flex: 0 0 auto;
   justify-content: flex-end;
-  gap: 18px;
+  gap: 14px;
   margin: 0 0 0 auto;
 }
 
@@ -896,6 +921,10 @@
 .admin-staff-container {
   background: var(--app-bg, #0B0B0B);
   color: var(--app-text, #fff);
+}
+
+.admin-staff-form-screen {
+  background: var(--app-bg, #0B0B0B);
 }
 
 .admin-page-title,
@@ -969,7 +998,8 @@
    LIGHT THEME SUPPORT
 ========================================= */
 
-html[data-theme="light"] .admin-staff-container {
+html[data-theme="light"] .admin-staff-container,
+html[data-theme="light"] .admin-staff-form-screen {
   background: var(--app-bg, #f5f7f5);
   color: var(--app-text, #171717);
 }
@@ -1004,8 +1034,12 @@ html[data-theme="light"] .admin-textarea {
   border-color: var(--app-border, #ddd);
 }
 
+html[data-theme="light"] .admin-view-icon-btn {
+  background: #f3f6f4;
+}
+
 /* =========================================
-   RESPONSIVE STAFF ROWS
+   RESPONSIVE
 ========================================= */
 
 @media (max-width: 900px) {
@@ -1027,6 +1061,67 @@ html[data-theme="light"] .admin-textarea {
   }
 }
 
+@media (max-width: 768px) {
+  .admin-staff-container {
+    padding: 16px;
+  }
+
+  .admin-overview-grid,
+  .admin-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-detail-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .admin-detail-actions {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .admin-tabs {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .admin-form-screen-header {
+    gap: 15px;
+  }
+
+  .admin-form-screen-header h1,
+  .admin-form-heading h1 {
+    font-size: 23px;
+  }
+
+  .admin-staff-form-panel {
+    padding: 20px;
+  }
+
+  .admin-staff-form-panel .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form-screen-actions {
+    flex-direction: column;
+  }
+
+  .admin-form-screen-actions button {
+    width: 100%;
+  }
+
+  .admin-salary-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-note-actions {
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 550px) {
   .admin-staff-card {
     padding: 16px;
@@ -1041,5 +1136,29 @@ html[data-theme="light"] .admin-textarea {
     width: 100%;
     justify-content: space-between;
     margin: 5px 0 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-list-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-list-header button {
+    width: 100%;
+  }
+
+  .admin-staff-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form-screen-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-form-screen-header button {
+    width: 100%;
   }
 }

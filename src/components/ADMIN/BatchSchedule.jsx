@@ -1,37 +1,192 @@
-
 import React, { useState } from "react";
 import {
   Plus, Search, Calendar, Users, Activity, Flame,
   LayoutGrid, ChevronLeft, ChevronRight, User, X,
-  Trash2, ArrowLeft, Save
+  Trash2, ArrowLeft, Save, UserPlus, CheckCircle2, Clock
 } from "lucide-react";
 import "./BatchSchedule.css";
 
 const initialScheduleData = [
-  { day: "MON", date: 13, classes: [
-    { id: 1, time: "06:00 AM", title: "Power Yoga", trainer: "Ayesha Siddiqui", type: "Yoga", duration: "60 min", booked: 18, capacity: 20, color: "orange" },
-    { id: 2, time: "08:00 AM", title: "HIIT Inferno", trainer: "Hamza Sheikh", type: "HIIT", duration: "45 min", booked: 15, capacity: 20, color: "orange" }
-  ]},
-  { day: "TUE", date: 14, classes: [
-    { id: 3, time: "07:00 AM", title: "Spin Cycling", trainer: "Zainab Fatima", type: "Cardio", duration: "50 min", booked: 15, capacity: 20, color: "green" },
-    { id: 4, time: "05:30 PM", title: "Cardio Dance", trainer: "Sana Malik", type: "Zumba", duration: "60 min", booked: 22, capacity: 25, color: "orange" }
-  ]},
-  { day: "WED", date: 15, classes: [
-    { id: 5, time: "06:30 AM", title: "Vinyasa Flow", trainer: "Ayesha Siddiqui", type: "Yoga", duration: "60 min", booked: 10, capacity: 20, color: "green" },
-    { id: 6, time: "07:30 AM", title: "Strength & Conditioning", trainer: "Bilal Ahmed", type: "Strength", duration: "60 min", booked: 20, capacity: 20, color: "green" }
-  ]},
-  { day: "THU", date: 16, classes: [
-    { id: 7, time: "08:00 AM", title: "Endurance Ride", trainer: "Usman Ghani", type: "Cardio", duration: "50 min", booked: 18, capacity: 20, color: "orange" },
-    { id: 8, time: "06:30 PM", title: "Zumba Fitness", trainer: "Sana Malik", type: "Zumba", duration: "60 min", booked: 25, capacity: 25, color: "orange" }
-  ]},
-  { day: "FRI", date: 17, classes: [
-    { id: 9, time: "06:00 AM", title: "Sunrise Yoga", trainer: "Ayesha Siddiqui", type: "Yoga", duration: "60 min", booked: 16, capacity: 20, color: "orange" },
-    { id: 10, time: "05:00 PM", title: "Fat Burn HIIT", trainer: "Hamza Sheikh", type: "HIIT", duration: "45 min", booked: 20, capacity: 20, color: "orange" }
-  ]},
-  { day: "SAT", date: 18, classes: [
-    { id: 11, time: "09:00 AM", title: "Weekend Mobility", trainer: "Ayesha Siddiqui", type: "Yoga", duration: "75 min", booked: 12, capacity: 25, color: "green" },
-    { id: 12, time: "10:30 AM", title: "Bootcamp HIIT", trainer: "Ali Khan", type: "HIIT", duration: "60 min", booked: 24, capacity: 25, color: "orange" }
-  ]}
+  {
+    day: "MON",
+    date: 13,
+    classes: [
+      {
+        id: 1,
+        time: "06:00 AM",
+        title: "Power Yoga",
+        trainer: "Ayesha Siddiqui",
+        type: "Yoga",
+        duration: "60 min",
+        booked: 18,
+        capacity: 20,
+        color: "orange",
+        members: ["Sara Ahmed", "Hina Tariq", "Mahnoor Ali"]
+      },
+      {
+        id: 2,
+        time: "08:00 AM",
+        title: "HIIT Inferno",
+        trainer: "Hamza Sheikh",
+        type: "HIIT",
+        duration: "45 min",
+        booked: 15,
+        capacity: 20,
+        color: "orange",
+        members: ["Usman Raza", "Bilal Khan"]
+      }
+    ]
+  },
+  {
+    day: "TUE",
+    date: 14,
+    classes: [
+      {
+        id: 3,
+        time: "07:00 AM",
+        title: "Spin Cycling",
+        trainer: "Zainab Fatima",
+        type: "Cardio",
+        duration: "50 min",
+        booked: 15,
+        capacity: 20,
+        color: "green",
+        members: ["Ayesha Khan", "Zohaib Malik"]
+      },
+      {
+        id: 4,
+        time: "05:30 PM",
+        title: "Cardio Dance",
+        trainer: "Sana Malik",
+        type: "Zumba",
+        duration: "60 min",
+        booked: 22,
+        capacity: 25,
+        color: "orange",
+        members: ["Nida Yasir", "Fatima Noor"]
+      }
+    ]
+  },
+  {
+    day: "WED",
+    date: 15,
+    classes: [
+      {
+        id: 5,
+        time: "06:30 AM",
+        title: "Vinyasa Flow",
+        trainer: "Ayesha Siddiqui",
+        type: "Yoga",
+        duration: "60 min",
+        booked: 10,
+        capacity: 20,
+        color: "green",
+        members: ["Kiran Shah"]
+      },
+      {
+        id: 6,
+        time: "07:30 AM",
+        title: "Strength & Conditioning",
+        trainer: "Bilal Ahmed",
+        type: "Strength",
+        duration: "60 min",
+        booked: 20,
+        capacity: 20,
+        color: "green",
+        members: ["Hamza Ali", "Daniyal Butt"]
+      }
+    ]
+  },
+  {
+    day: "THU",
+    date: 16,
+    classes: [
+      {
+        id: 7,
+        time: "08:00 AM",
+        title: "Endurance Ride",
+        trainer: "Usman Ghani",
+        type: "Cardio",
+        duration: "50 min",
+        booked: 18,
+        capacity: 20,
+        color: "orange",
+        members: ["Faisal Iqbal"]
+      },
+      {
+        id: 8,
+        time: "06:30 PM",
+        title: "Zumba Fitness",
+        trainer: "Sana Malik",
+        type: "Zumba",
+        duration: "60 min",
+        booked: 25,
+        capacity: 25,
+        color: "orange",
+        members: ["Amna Tariq", "Sadia Malik"]
+      }
+    ]
+  },
+  {
+    day: "FRI",
+    date: 17,
+    classes: [
+      {
+        id: 9,
+        time: "06:00 AM",
+        title: "Sunrise Yoga",
+        trainer: "Ayesha Siddiqui",
+        type: "Yoga",
+        duration: "60 min",
+        booked: 16,
+        capacity: 20,
+        color: "orange",
+        members: ["Rabia Khan"]
+      },
+      {
+        id: 10,
+        time: "05:00 PM",
+        title: "Fat Burn HIIT",
+        trainer: "Hamza Sheikh",
+        type: "HIIT",
+        duration: "45 min",
+        booked: 20,
+        capacity: 20,
+        color: "orange",
+        members: ["Taimoor Hassan"]
+      }
+    ]
+  },
+  {
+    day: "SAT",
+    date: 18,
+    classes: [
+      {
+        id: 11,
+        time: "09:00 AM",
+        title: "Weekend Mobility",
+        trainer: "Ayesha Siddiqui",
+        type: "Yoga",
+        duration: "75 min",
+        booked: 12,
+        capacity: 25,
+        color: "green",
+        members: ["Zainab Ali"]
+      },
+      {
+        id: 12,
+        time: "10:30 AM",
+        title: "Bootcamp HIIT",
+        trainer: "Ali Khan",
+        type: "HIIT",
+        duration: "60 min",
+        booked: 24,
+        capacity: 25,
+        color: "orange",
+        members: ["Kamran Akmal"]
+      }
+    ]
+  }
 ];
 
 const categories = ["All", "Yoga", "HIIT", "Strength", "Cardio", "Zumba"];
@@ -51,9 +206,14 @@ const BatchSchedule = () => {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Separate screen state
+  // Add Class Screen State
   const [showAddScreen, setShowAddScreen] = useState(false);
   const [newClass, setNewClass] = useState(emptyClass);
+
+  // Book Member Separate Screen State
+  const [bookingTarget, setBookingTarget] = useState(null); // { dayName, classId }
+  const [memberName, setMemberName] = useState("");
+  const [memberPhone, setMemberPhone] = useState("");
 
   const [currentWeekStart, setCurrentWeekStart] = useState(
     new Date(2026, 6, 13)
@@ -70,24 +230,21 @@ const BatchSchedule = () => {
         }
         return day;
       });
-
       setScheduleData(updatedSchedule);
     }
   };
 
-  // Open Add Class Screen
   const openAddScreen = () => {
     setNewClass(emptyClass);
+    setBookingTarget(null);
     setShowAddScreen(true);
   };
 
-  // Back to Schedule
   const handleBack = () => {
     setShowAddScreen(false);
     setNewClass(emptyClass);
   };
 
-  // Save New Class
   const handleAddClass = (e) => {
     e.preventDefault();
 
@@ -102,12 +259,12 @@ const BatchSchedule = () => {
               id: Date.now(),
               booked: 0,
               capacity: Number(newClass.capacity),
-              color: "green"
+              color: "green",
+              members: []
             }
           ]
         };
       }
-
       return day;
     });
 
@@ -116,6 +273,82 @@ const BatchSchedule = () => {
     setNewClass(emptyClass);
   };
 
+  // ================= BOOK MEMBER SCREEN HANDLERS =================
+  const openBookingScreen = (dayName, classId) => {
+    setShowAddScreen(false);
+    setBookingTarget({ dayName, classId });
+    setMemberName("");
+    setMemberPhone("");
+  };
+
+  const closeBookingScreen = () => {
+    setBookingTarget(null);
+    setMemberName("");
+    setMemberPhone("");
+  };
+
+  const selectedBookingClass = bookingTarget
+    ? scheduleData
+        .find(d => d.day === bookingTarget.dayName)
+        ?.classes.find(c => c.id === bookingTarget.classId)
+    : null;
+
+  const handleBookMember = (e) => {
+    e.preventDefault();
+    if (!bookingTarget || !memberName.trim()) return;
+
+    const entryLabel = memberPhone.trim()
+      ? `${memberName.trim()} (${memberPhone.trim()})`
+      : memberName.trim();
+
+    setScheduleData(prev =>
+      prev.map(day => {
+        if (day.day !== bookingTarget.dayName) return day;
+        return {
+          ...day,
+          classes: day.classes.map(cls => {
+            if (cls.id !== bookingTarget.classId) return cls;
+            if (cls.booked >= cls.capacity) return cls;
+            const nextBooked = cls.booked + 1;
+            return {
+              ...cls,
+              booked: nextBooked,
+              color: nextBooked / cls.capacity >= 0.75 ? "orange" : "green",
+              members: [...(cls.members || []), entryLabel]
+            };
+          })
+        };
+      })
+    );
+
+    setMemberName("");
+    setMemberPhone("");
+  };
+
+  const handleRemoveBookedMember = (memberIndex) => {
+    if (!bookingTarget) return;
+
+    setScheduleData(prev =>
+      prev.map(day => {
+        if (day.day !== bookingTarget.dayName) return day;
+        return {
+          ...day,
+          classes: day.classes.map(cls => {
+            if (cls.id !== bookingTarget.classId) return cls;
+            const nextBooked = Math.max(cls.booked - 1, 0);
+            return {
+              ...cls,
+              booked: nextBooked,
+              color: nextBooked / cls.capacity >= 0.75 ? "orange" : "green",
+              members: (cls.members || []).filter((_, idx) => idx !== memberIndex)
+            };
+          })
+        };
+      })
+    );
+  };
+
+  // ================= WEEK NAVIGATION =================
   const handlePrevWeek = () => {
     const prev = new Date(currentWeekStart);
     prev.setDate(prev.getDate() - 7);
@@ -145,14 +378,12 @@ const BatchSchedule = () => {
   const getWeekRange = () => {
     const end = new Date(currentWeekStart);
     end.setDate(end.getDate() + 6);
-
     return `${formatDate(currentWeekStart)} – ${formatDate(end)}, ${currentWeekStart.getFullYear()}`;
   };
 
   const updatedScheduleWithDates = scheduleData.map((day, index) => {
     const newDate = new Date(currentWeekStart);
     newDate.setDate(newDate.getDate() + index);
-
     return {
       ...day,
       date: newDate.getDate(),
@@ -165,23 +396,194 @@ const BatchSchedule = () => {
     classes: day.classes.filter(cls => {
       const matchesCategory =
         activeCategory === "All" || cls.type === activeCategory;
-
       const matchesSearch =
         cls.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         cls.trainer.toLowerCase().includes(searchTerm.toLowerCase());
-
       return matchesCategory && matchesSearch;
     })
   }));
 
-  // ================= ADD CLASS SEPARATE SCREEN =================
+  // ================= 1. BOOK MEMBER SEPARATE FULL SCREEN =================
+
+  if (selectedBookingClass) {
+    const isFull = selectedBookingClass.booked >= selectedBookingClass.capacity;
+    const seatsLeft = Math.max(
+      selectedBookingClass.capacity - selectedBookingClass.booked,
+      0
+    );
+    const fillPct = Math.min(
+      (selectedBookingClass.booked / selectedBookingClass.capacity) * 100,
+      100
+    );
+
+    return (
+      <div className="schedule-container add-class-page">
+        <div className="add-screen-header">
+          <button
+            type="button"
+            className="back-screen-btn btn-3d-dark"
+            onClick={closeBookingScreen}
+          >
+            <ArrowLeft size={18} />
+            Back to Schedule
+          </button>
+
+          <div className="add-screen-heading">
+            <h1>Book Member in Class</h1>
+            <p>
+              Enroll gym members into <strong>{selectedBookingClass.title}</strong> ({bookingTarget.dayName} · {selectedBookingClass.time}).
+            </p>
+          </div>
+        </div>
+
+        {/* Class Summary Strip */}
+        <div className="booking-summary-card">
+          <div className="booking-summary-info">
+            <span className="day-name">{bookingTarget.dayName}</span>
+            <div>
+              <h2>{selectedBookingClass.title}</h2>
+              <p>
+                <User size={14} /> Trainer: <strong>{selectedBookingClass.trainer}</strong> ·{" "}
+                <Clock size={14} /> {selectedBookingClass.time} ({selectedBookingClass.duration}) ·{" "}
+                <Activity size={14} className="gold-icon" /> {selectedBookingClass.type}
+              </p>
+            </div>
+          </div>
+
+          <div className="booking-summary-seats">
+            <div className="capacity-top">
+              <span className="booked-text">
+                {selectedBookingClass.booked}/{selectedBookingClass.capacity} Seats Filled
+              </span>
+              <span className={`status-text ${isFull ? "is-full" : ""}`}>
+                {isFull ? "Class Full" : `${seatsLeft} Seats Left`}
+              </span>
+            </div>
+            <div className="class-progress">
+              <div
+                className={`progress-fill ${selectedBookingClass.color}`}
+                style={{ width: `${fillPct}%` }}
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        {/* Enroll Form Card */}
+        <div className="add-screen-card" style={{ marginBottom: "22px" }}>
+          <div className="add-screen-card-heading">
+            <div>
+              <h2>Enroll New Member</h2>
+              <p>
+                {isFull
+                  ? "All seats are currently booked. Remove a member below to free a seat."
+                  : "Enter member name and optional phone/ID to reserve a spot."}
+              </p>
+            </div>
+            <div className="add-screen-icon">
+              <UserPlus size={24} />
+            </div>
+          </div>
+
+          {!isFull ? (
+            <form onSubmit={handleBookMember} className="add-class-form">
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Member Name *</label>
+                  <input
+                    required
+                    type="text"
+                    placeholder="e.g. Bilal Tariq"
+                    value={memberName}
+                    onChange={(e) => setMemberName(e.target.value)}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>Member ID / Phone (Optional)</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. #M-104 or 0300-1234567"
+                    value={memberPhone}
+                    onChange={(e) => setMemberPhone(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="add-screen-actions">
+                <button
+                  type="button"
+                  className="btn-outline btn-3d-dark"
+                  onClick={closeBookingScreen}
+                >
+                  Done
+                </button>
+
+                <button type="submit" className="btn-primary btn-3d">
+                  <UserPlus size={17} />
+                  Confirm Booking
+                </button>
+              </div>
+            </form>
+          ) : (
+            <div className="full-class-notice">
+              This class has reached its maximum capacity of{" "}
+              <strong>{selectedBookingClass.capacity}</strong> members.
+            </div>
+          )}
+        </div>
+
+        {/* Enrolled Members List Card */}
+        <div className="add-screen-card">
+          <div className="add-screen-card-heading">
+            <div>
+              <h2>Enrolled Members ({(selectedBookingClass.members || []).length})</h2>
+              <p>Members added in this session for {selectedBookingClass.title}.</p>
+            </div>
+            <div className="add-screen-icon">
+              <Users size={24} />
+            </div>
+          </div>
+
+          {(selectedBookingClass.members || []).length === 0 ? (
+            <p className="no-enrolled-text">No members enrolled yet.</p>
+          ) : (
+            <div className="enrolled-screen-list">
+              {selectedBookingClass.members.map((mem, idx) => (
+                <div className="enrolled-screen-row" key={idx}>
+                  <div className="enrolled-member-left">
+                    <span className="enrolled-index">#{idx + 1}</span>
+                    <CheckCircle2 size={16} className="gold-icon" />
+                    <span className="enrolled-member-name">{mem}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="row-delete-btn"
+                    onClick={() => handleRemoveBookedMember(idx)}
+                    title="Remove Member"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // ================= 2. ADD CLASS SEPARATE FULL SCREEN =================
 
   if (showAddScreen) {
     return (
       <div className="schedule-container add-class-page">
-
         <div className="add-screen-header">
-          <button className="back-screen-btn" onClick={handleBack}>
+          <button
+            type="button"
+            className="back-screen-btn btn-3d-dark"
+            onClick={handleBack}
+          >
             <ArrowLeft size={18} />
             Back to Schedule
           </button>
@@ -193,7 +595,6 @@ const BatchSchedule = () => {
         </div>
 
         <div className="add-screen-card">
-
           <div className="add-screen-card-heading">
             <div>
               <h2>Class Information</h2>
@@ -205,7 +606,6 @@ const BatchSchedule = () => {
           </div>
 
           <form onSubmit={handleAddClass} className="add-class-form">
-
             <div className="form-row">
               <div className="form-group">
                 <label>Class Title *</label>
@@ -321,37 +721,39 @@ const BatchSchedule = () => {
             <div className="add-screen-actions">
               <button
                 type="button"
-                className="btn-outline"
+                className="btn-outline btn-3d-dark"
                 onClick={handleBack}
               >
                 Cancel
               </button>
 
-              <button type="submit" className="btn-primary">
+              <button type="submit" className="btn-primary btn-3d">
                 <Save size={17} />
                 Save Class
               </button>
             </div>
-
           </form>
         </div>
       </div>
     );
   }
 
-  // ================= MAIN SCHEDULE SCREEN =================
+  // ================= 3. MAIN SCHEDULE SCREEN =================
 
   return (
     <div className="schedule-container">
-
       <div className="schedule-header">
-        <div>
+        <div className="schedule-title-left">
           <h1>Class Schedule</h1>
           <p>Manage your weekly gym classes and trainers.</p>
         </div>
 
         <div className="header-actions">
-          <button className="btn-primary" onClick={openAddScreen}>
+          <button
+            type="button"
+            className="btn-primary btn-3d"
+            onClick={openAddScreen}
+          >
             <Plus size={16} /> Add Class
           </button>
         </div>
@@ -396,7 +798,8 @@ const BatchSchedule = () => {
           {categories.map(cat => (
             <button
               key={cat}
-              className={`cat-tab ${activeCategory === cat ? "active" : ""}`}
+              type="button"
+              className={`cat-tab btn-3d-dark ${activeCategory === cat ? "active" : ""}`}
               onClick={() => setActiveCategory(cat)}
             >
               {cat === "All" && <LayoutGrid size={16} />}
@@ -416,7 +819,11 @@ const BatchSchedule = () => {
           />
 
           {searchTerm && (
-            <button className="clear-search" onClick={() => setSearchTerm("")}>
+            <button
+              type="button"
+              className="clear-search"
+              onClick={() => setSearchTerm("")}
+            >
               <X size={16} />
             </button>
           )}
@@ -431,87 +838,120 @@ const BatchSchedule = () => {
           </div>
 
           <div className="calendar-nav">
-            <button className="nav-btn" onClick={handlePrevWeek}>
+            <button
+              type="button"
+              className="nav-btn btn-3d-dark"
+              onClick={handlePrevWeek}
+            >
               <ChevronLeft size={18} />
             </button>
 
-            <button className="today-btn" onClick={handleToday}>
+            <button
+              type="button"
+              className="today-btn btn-3d-dark"
+              onClick={handleToday}
+            >
               Today
             </button>
 
-            <button className="nav-btn" onClick={handleNextWeek}>
+            <button
+              type="button"
+              className="nav-btn btn-3d-dark"
+              onClick={handleNextWeek}
+            >
               <ChevronRight size={18} />
             </button>
           </div>
         </div>
 
-        <div className="weekly-grid">
+        <div className="schedule-rows-list">
           {filteredSchedule.map(day => (
-            <div className="day-column" key={day.day}>
-
-              <div className="day-header">
-                <span className="day-name">{day.day}</span>
-                <span className="day-date">{day.date}</span>
+            <div className="day-schedule-block" key={day.day}>
+              <div className="day-strip">
+                <div className="day-badge">
+                  <span className="day-name">{day.day}</span>
+                  <span className="day-date">{day.date}</span>
+                </div>
+                <span className="day-full-label">
+                  {day.fullMonth} · {day.classes.length}{" "}
+                  {day.classes.length === 1 ? "Class" : "Classes"}
+                </span>
               </div>
 
-              <div className="day-classes">
-                {day.classes.map(cls => (
-                  <div className="class-card" key={cls.id}>
+              <div className="class-rows-container">
+                {day.classes.map(cls => {
+                  const pct = Math.min((cls.booked / cls.capacity) * 100, 100);
+                  const isFull = cls.booked >= cls.capacity;
 
-                    <div className="card-top">
-                      <span className="class-time">{cls.time}</span>
+                  return (
+                    <div className="class-row-item" key={cls.id}>
+                      <div className="row-col-time">
+                        <span className="class-time">{cls.time}</span>
+                        <span className="class-duration-sub">{cls.duration}</span>
+                      </div>
 
-                      <button
-                        className="more-btn"
-                        onClick={() => handleDeleteClass(day.day, cls.id)}
-                        title="Delete Class"
-                      >
-                        <Trash2 size={16} className="hover-red" />
-                      </button>
+                      <div className="row-col-main">
+                        <h4 className="class-title">{cls.title}</h4>
+                        <div className="class-trainer">
+                          <User size={15} /> {cls.trainer}
+                        </div>
+                      </div>
+
+                      <div className="row-col-type">
+                        <span className="type-pill">
+                          <Activity size={14} className="gold-icon" />
+                          {cls.type}
+                        </span>
+                      </div>
+
+                      <div className="row-col-capacity">
+                        <div className="capacity-top">
+                          <span className="booked-text">
+                            {cls.booked}/{cls.capacity} Seats
+                          </span>
+                          <span className={`status-text ${isFull ? "is-full" : ""}`}>
+                            {isFull ? "Full" : "Open"}
+                          </span>
+                        </div>
+                        <div className="class-progress">
+                          <div
+                            className={`progress-fill ${cls.color}`}
+                            style={{ width: `${pct}%` }}
+                          ></div>
+                        </div>
+                      </div>
+
+                      <div className="row-col-action">
+                        <button
+                          type="button"
+                          className={`book-member-btn ${isFull ? "is-full" : ""}`}
+                          onClick={() => openBookingScreen(day.day, cls.id)}
+                        >
+                          <UserPlus size={15} />
+                          {isFull ? "View / Full" : "Book Member"}
+                        </button>
+
+                        <button
+                          type="button"
+                          className="row-delete-btn"
+                          onClick={() => handleDeleteClass(day.day, cls.id)}
+                          title="Delete Class"
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      </div>
                     </div>
-
-                    <h4 className="class-title">{cls.title}</h4>
-
-                    <div className="class-trainer">
-                      <User size={14} /> {cls.trainer}
-                    </div>
-
-                    <div className="class-type">
-                      <Activity size={14} className="gold-icon" />
-                      {cls.type} · {cls.duration}
-                    </div>
-
-                    <div className="class-progress">
-                      <div
-                        className={`progress-fill ${cls.color}`}
-                        style={{
-                          width: `${Math.min((cls.booked / cls.capacity) * 100, 100)}%`
-                        }}
-                      ></div>
-                    </div>
-
-                    <div className="class-footer">
-                      <span className="booked-text">
-                        {cls.booked}/{cls.capacity}
-                      </span>
-
-                      <span className="status-text">
-                        {cls.booked >= cls.capacity ? "Full" : "Open"}
-                      </span>
-                    </div>
-
-                  </div>
-                ))}
+                  );
+                })}
 
                 {day.classes.length === 0 && (
-                  <p className="no-classes">No classes found</p>
+                  <p className="no-classes">No classes found for {day.day}</p>
                 )}
               </div>
             </div>
           ))}
         </div>
       </div>
-
     </div>
   );
 };
