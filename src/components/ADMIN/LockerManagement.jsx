@@ -1,4 +1,3 @@
-
 import React, { useEffect, useMemo, useState } from "react";
 import {
   LockKeyhole, LockKeyholeOpen, Users, Wrench, Plus, Search,
@@ -369,7 +368,7 @@ const LockerManagement = () => {
 
   const ScreenHeader = ({ title, subtitle }) => (
     <div className="locker-screen-heading">
-      <button type="button" className="locker-back-btn" onClick={goBack}>
+      <button type="button" className="locker-back-btn locker-3d-dark" onClick={goBack}>
         <ArrowLeft size={18} /> Back to Locker Management
       </button>
       <div className="locker-screen-title">
@@ -384,7 +383,7 @@ const LockerManagement = () => {
     <div className="locker-toast">
       <CheckCircle2 size={19} />
       {notification}
-      <button onClick={() => setNotification("")}><X size={17} /></button>
+      <button type="button" onClick={() => setNotification("")}><X size={17} /></button>
     </div>
   ) : null;
 
@@ -421,8 +420,8 @@ const LockerManagement = () => {
               </div>
             </div>
             <div className="locker-screen-actions">
-              <button type="button" className="locker-cancel-btn" onClick={goBack}>Cancel</button>
-              <button type="submit" className="locker-primary-btn"><Plus size={17} /> Add Locker</button>
+              <button type="button" className="locker-cancel-btn locker-3d-dark" onClick={goBack}>Cancel</button>
+              <button type="submit" className="locker-primary-btn locker-3d-btn"><Plus size={17} /> Add Locker</button>
             </div>
           </form>
         </div>
@@ -533,8 +532,8 @@ const LockerManagement = () => {
             </div>
 
             <div className="locker-screen-actions">
-              <button type="button" className="locker-cancel-btn" onClick={goBack}>Cancel</button>
-              <button type="submit" className="locker-primary-btn" disabled={!chosenLocker}>
+              <button type="button" className="locker-cancel-btn locker-3d-dark" onClick={goBack}>Cancel</button>
+              <button type="submit" className="locker-primary-btn locker-3d-btn" disabled={!chosenLocker}>
                 <CheckCircle2 size={17} /> Assign Locker
               </button>
             </div>
@@ -586,9 +585,9 @@ const LockerManagement = () => {
                 <div><Clock size={17} /><small>Total Duration</small><strong>{getDuration(assignment.issueDate, assignment.expiryDate)} Days</strong></div>
               </div>
               <div className="locker-detail-actions">
-                <button className="locker-primary-btn" onClick={saveMemberSettings}><CheckCircle2 size={17} /> Save Member Details</button>
-                <button className="locker-primary-btn" onClick={() => openExtend(locker)}><RefreshCw size={17} /> Extend</button>
-                <button className="locker-release-btn" onClick={() => releaseLocker(locker)}><Unlock size={17} /> Release Locker</button>
+                <button type="button" className="locker-primary-btn locker-3d-btn" onClick={saveMemberSettings}><CheckCircle2 size={17} /> Save Member Details</button>
+                <button type="button" className="locker-primary-btn locker-3d-btn" onClick={() => openExtend(locker)}><RefreshCw size={17} /> Extend</button>
+                <button type="button" className="locker-release-btn locker-3d-dark" onClick={() => releaseLocker(locker)}><Unlock size={17} /> Release Locker</button>
               </div>
             </>
           ) : (
@@ -597,7 +596,7 @@ const LockerManagement = () => {
               <h3>{locker.maintenance ? "Locker Under Maintenance" : "Locker Is Not Assigned"}</h3>
               <p>{locker.maintenance ? "This locker is currently unavailable." : "This locker is ready to be assigned to a member."}</p>
               {!locker.maintenance && (
-                <button className="locker-primary-btn" onClick={() => openAssignLocker(locker)}>
+                <button type="button" className="locker-primary-btn locker-3d-btn" onClick={() => openAssignLocker(locker)}>
                   <UserRound size={17} /> Assign Member
                 </button>
               )}
@@ -616,10 +615,10 @@ const LockerManagement = () => {
 
           {!assignment && (
             <div className="locker-management-actions">
-              <button className="locker-maintenance-btn" onClick={() => toggleMaintenance(locker)}>
+              <button type="button" className="locker-maintenance-btn locker-3d-dark" onClick={() => toggleMaintenance(locker)}>
                 <Wrench size={16} /> {locker.maintenance ? "Mark Available" : "Move to Maintenance"}
               </button>
-              <button className="locker-delete-btn" onClick={() => deleteLocker(locker)}>
+              <button type="button" className="locker-delete-btn locker-3d-dark" onClick={() => deleteLocker(locker)}>
                 <Trash2 size={16} /> Delete Locker
               </button>
             </div>
@@ -631,7 +630,7 @@ const LockerManagement = () => {
             <div className="locker-modal" onClick={(e) => e.stopPropagation()}>
               <div className="locker-modal-header">
                 <div><span>LOCKER MANAGEMENT</span><h2>Extend Locker Duration</h2></div>
-                <button className="locker-modal-close" onClick={() => setModal(null)}><X size={21} /></button>
+                <button type="button" className="locker-modal-close locker-3d-dark" onClick={() => setModal(null)}><X size={21} /></button>
               </div>
               <form onSubmit={extendLocker}>
                 <div className="locker-selected-info">
@@ -652,8 +651,8 @@ const LockerManagement = () => {
                   </select>
                 </div>
                 <div className="locker-modal-actions">
-                  <button type="button" className="locker-cancel-btn" onClick={() => setModal(null)}>Cancel</button>
-                  <button type="submit" className="locker-primary-btn"><RefreshCw size={17} /> Extend Duration</button>
+                  <button type="button" className="locker-cancel-btn locker-3d-dark" onClick={() => setModal(null)}>Cancel</button>
+                  <button type="submit" className="locker-primary-btn locker-3d-btn"><RefreshCw size={17} /> Extend Duration</button>
                 </div>
               </form>
             </div>
@@ -668,13 +667,13 @@ const LockerManagement = () => {
     <div className="locker-page">
       <div className="locker-page-header">
         <div>
-          <div className="locker-eyebrow"><span className="locker-eyebrow-dot" /> KINETIX ADMIN PANEL</div>
+          {/* <div className="locker-eyebrow"><span className="locker-eyebrow-dot" /> KINETIX ADMIN PANEL</div> */}
           <h1>Locker <span>Management</span></h1>
-          <p>Manage lockers, member assignments and locker rental periods.</p>
+          {/* <p>Manage lockers, member assignments and locker rental periods.</p> */}
         </div>
         <div className="locker-header-actions">
-          <button className="locker-primary-btn locker-assign-member-btn" onClick={openAssignMember}><UserRound size={19} /> Assign Member</button>
-          <button className="locker-primary-btn" onClick={openAddLocker}><Plus size={19} /> Add New Locker</button>
+          <button type="button" className="locker-primary-btn locker-assign-member-btn locker-3d-btn" onClick={openAssignMember}><UserRound size={19} /> Assign Member</button>
+          <button type="button" className="locker-primary-btn locker-3d-btn" onClick={openAddLocker}><Plus size={19} /> Add New Locker</button>
         </div>
       </div>
 
@@ -720,7 +719,7 @@ const LockerManagement = () => {
           <div className="locker-search">
             <Search size={18} />
             <input placeholder="Search locker or member..." value={search} onChange={(e) => setSearch(e.target.value)} />
-            {search && <button onClick={() => setSearch("")}><X size={16} /></button>}
+            {search && <button type="button" onClick={() => setSearch("")}><X size={16} /></button>}
           </div>
         </div>
 
@@ -732,7 +731,7 @@ const LockerManagement = () => {
             ["expired", "Expired", stats.expired],
             ["maintenance", "Maintenance", stats.maintenance]
           ].map(([id, label, count]) => (
-            <button key={id} className={activeTab === id ? "active" : ""} onClick={() => setActiveTab(id)}>
+            <button type="button" key={id} className={activeTab === id ? "active" : ""} onClick={() => setActiveTab(id)}>
               {label}<span>{count}</span>
             </button>
           ))}
@@ -761,11 +760,11 @@ const LockerManagement = () => {
                     <td>{a ? <span className={`locker-days ${remaining === 0 ? "zero" : remaining < 7 ? "warning" : ""}`}>{status === "Expired" ? "Expired" : `${remaining} days`}</span> : "—"}</td>
                     <td><span className={`locker-status ${statusClass(status)}`}><i />{status}</span></td>
                     <td><div className="locker-action-buttons">
-                      <button title="View details" onClick={() => openDetails(locker)}><Eye size={17} /></button>
-                      {status === "Available" && <button title="Assign locker" onClick={() => openAssignLocker(locker)}><UserRound size={17} /></button>}
+                      <button type="button" className="locker-3d-dark" title="View details" onClick={() => openDetails(locker)}><Eye size={17} /></button>
+                      {status === "Available" && <button type="button" className="locker-3d-btn" title="Assign locker" onClick={() => openAssignLocker(locker)}><UserRound size={17} /></button>}
                       {(status === "Occupied" || status === "Expired") && <>
-                        <button title="Extend duration" onClick={() => openExtend(locker)}><RefreshCw size={17} /></button>
-                        <button title="Release locker" onClick={() => releaseLocker(locker)}><Unlock size={17} /></button>
+                        <button type="button" className="locker-3d-dark" title="Extend duration" onClick={() => openExtend(locker)}><RefreshCw size={17} /></button>
+                        <button type="button" className="locker-3d-dark" title="Release locker" onClick={() => releaseLocker(locker)}><Unlock size={17} /></button>
                       </>}
                     </div></td>
                   </tr>
@@ -801,7 +800,7 @@ const LockerManagement = () => {
           <div className="locker-modal" onClick={(e) => e.stopPropagation()}>
             <div className="locker-modal-header">
               <div><span>LOCKER MANAGEMENT</span><h2>Extend Locker Duration</h2></div>
-              <button className="locker-modal-close" onClick={() => setModal(null)}><X size={21} /></button>
+              <button type="button" className="locker-modal-close locker-3d-dark" onClick={() => setModal(null)}><X size={21} /></button>
             </div>
             <form onSubmit={extendLocker}>
               <div className="locker-selected-info"><RefreshCw size={23} /><div><strong>{selectedLocker?.number}</strong><span>{selectedLocker?.assignment?.memberName}</span></div></div>
@@ -816,8 +815,8 @@ const LockerManagement = () => {
                 </select>
               </div>
               <div className="locker-modal-actions">
-                <button type="button" className="locker-cancel-btn" onClick={() => setModal(null)}>Cancel</button>
-                <button type="submit" className="locker-primary-btn"><RefreshCw size={17} /> Extend Duration</button>
+                <button type="button" className="locker-cancel-btn locker-3d-dark" onClick={() => setModal(null)}>Cancel</button>
+                <button type="submit" className="locker-primary-btn locker-3d-btn"><RefreshCw size={17} /> Extend Duration</button>
               </div>
             </form>
           </div>
