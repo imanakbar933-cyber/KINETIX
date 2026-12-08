@@ -439,3 +439,18 @@
     width: 100%;
   }
 }
+/* Video Play Icon Overlay */
+.exlib-video-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(3, 234, 4, 0.85);
+  border-radius: 50%;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  box-shadow: 0 4px 20px rgba(3, 234, 4, 0.4);
+}
