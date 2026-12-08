@@ -4,7 +4,7 @@ import {
   User, Mail, Phone, CalendarDays, CreditCard, ShieldCheck,
   Clock, Dumbbell, Utensils, Flame, Beef, Droplets, Wheat,
   CheckCircle, XCircle, Edit3, X, Save, Target, Apple,
-  Activity, Award, Crown, CalendarCheck, MapPin, Cake, UserRound, PhoneCall, ContactRound, ChevronDown,
+  Activity, Award, Crown, CalendarCheck, MapPin, Cake, UserRound, PhoneCall, ContactRound, ChevronDown, ChevronLeft, ChevronRight, ArrowLeft,
 } from "lucide-react";
 import "./UserProfile.css";
 
@@ -111,10 +111,95 @@ function getMembershipStatus(user) {
   return expiry >= today ? "Active" : "Expired";
 }
 
+
+const ATTENDANCE_STORAGE_KEY = "kinetix-attendance-records";
+const MEMBER_ID = "MEM-001";
+
+function loadAttendance() {
+  try {
+    const saved = localStorage.getItem(ATTENDANCE_STORAGE_KEY);
+    if (!saved) return [];
+
+    const parsed = JSON.parse(saved);
+    const records = Array.isArray(parsed)
+      ? parsed
+      : Array.isArray(parsed.records)
+        ? parsed.records
+        : Array.isArray(parsed.attendance)
+          ? parsed.attendance
+          : [];
+
+    return records
+      .filter((record) => {
+        const recordMemberId = record.memberId || record.memberID || record.member_id;
+        const status = String(record.status || "Present").toLowerCase();
+        const isPresent = ["present", "checked in", "checked-in", "attended", "completed"].includes(status);
+        return (!recordMemberId || recordMemberId === MEMBER_ID) && isPresent && record.date;
+      })
+      .map((record) => {
+        const date = String(record.date).slice(0, 10);
+        return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+      })
+      .filter(Boolean)
+      .filter((date, index, allDates) => allDates.indexOf(date) === index)
+      .sort();
+  } catch {
+    return [];
+  }
+}
+
+function dateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function calculateCurrentStreak(attendanceDates) {
+  const attended = new Set(attendanceDates);
+  const cursor = new Date();
+  cursor.setHours(0, 0, 0, 0);
+
+  if (!attended.has(dateKey(cursor))) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  let streak = 0;
+  while (attended.has(dateKey(cursor))) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+
+function calculateLongestStreak(attendanceDates) {
+  let longest = 0;
+  let current = 0;
+  let previous = null;
+
+  attendanceDates.forEach((date) => {
+    const currentDate = new Date(`${date}T00:00:00`);
+    const difference = previous
+      ? Math.round((currentDate - previous) / 86400000)
+      : null;
+
+    current = difference === 1 ? current + 1 : 1;
+    longest = Math.max(longest, current);
+    previous = currentDate;
+  });
+
+  return longest;
+}
+
 export default function UserProfile() {
   const [user, setUser] = useState(loadUser);
   const [editing, setEditing] = useState(false);
   const [expandedMeal, setExpandedMeal] = useState(null);
+  const [attendanceDates] = useState(loadAttendance);
+  const [attendanceMonth, setAttendanceMonth] = useState(() => {
+    const today = new Date();
+    return new Date(today.getFullYear(), today.getMonth(), 1);
+  });
   const [form, setForm] = useState({
     name: user.name,
     email: user.email,
@@ -165,6 +250,154 @@ export default function UserProfile() {
     localStorage.setItem("kinetix-user-profile", JSON.stringify(updated));
     setEditing(false);
   };
+
+  if (editing) {
+    return (
+      <main className="up-page up-edit-page">
+        <div className="up-container">
+          <div className="up-edit-screen-heading">
+            <button type="button" className="up-back-button" onClick={() => setEditing(false)}>
+              <ArrowLeft size={19} /> Back to Profile
+            </button>
+            <span className="up-overline">KINETIX FITNESS CLUB</span>
+            <h1>Edit Profile</h1>
+            <p>Update your personal information and emergency contact details.</p>
+          </div>
+
+          <section className="up-edit-screen-card">
+            <div className="up-edit-screen-card-heading">
+              <div>
+                <span>ACCOUNT SETTINGS</span>
+                <h2>Personal Information</h2>
+              </div>
+              <User size={25} />
+            </div>
+
+            <form onSubmit={saveProfile} className="up-edit-screen-form">
+              <div className="up-edit-form-grid">
+                <label>
+                  Full Name
+                  <input
+                    name="name"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    required
+                  />
+                </label>
+
+                <label>
+                  Email Address
+                  <input
+                    type="email"
+                    name="email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    required
+                  />
+                </label>
+
+                <label>
+                  Age
+                  <input
+                    type="number"
+                    name="age"
+                    min="1"
+                    value={form.age}
+                    onChange={(e) => setForm({ ...form, age: e.target.value })}
+                    required
+                  />
+                </label>
+
+                <label>
+                  Phone Number
+                  <input
+                    name="phone"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  />
+                </label>
+
+                <label>
+                  Gender
+                  <select
+                    name="gender"
+                    value={form.gender}
+                    onChange={(e) => setForm({ ...form, gender: e.target.value })}
+                  >
+                    <option value="">Select gender</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                </label>
+
+                <label>
+                  City / Address
+                  <input
+                    name="city"
+                    value={form.city}
+                    onChange={(e) => setForm({ ...form, city: e.target.value })}
+                    placeholder="Enter your city or address"
+                  />
+                </label>
+
+                <label>
+                  Date of Birth
+                  <input
+                    type="date"
+                    name="dateOfBirth"
+                    value={form.dateOfBirth}
+                    onChange={(e) => setForm({ ...form, dateOfBirth: e.target.value })}
+                  />
+                </label>
+              </div>
+
+              <div className="up-edit-form-subheading">
+                <PhoneCall size={18} /> Emergency Contact
+              </div>
+
+              <div className="up-edit-form-grid">
+                <label>
+                  Contact Person Name
+                  <input
+                    name="emergencyContactName"
+                    value={form.emergencyContactName}
+                    onChange={(e) => setForm({ ...form, emergencyContactName: e.target.value })}
+                    placeholder="Enter emergency contact name"
+                  />
+                </label>
+
+                <label>
+                  Emergency Contact Number
+                  <input
+                    type="tel"
+                    name="emergencyContactPhone"
+                    value={form.emergencyContactPhone}
+                    onChange={(e) => setForm({ ...form, emergencyContactPhone: e.target.value })}
+                    placeholder="e.g. +92 300 1234567"
+                  />
+                </label>
+              </div>
+
+              <div className="up-readonly-note">
+                <ShieldCheck size={18} />
+                Trainer, membership and diet plan are managed by gym administration and cannot be changed here.
+              </div>
+
+              <div className="up-edit-screen-actions">
+                <button type="button" className="up-cancel" onClick={() => setEditing(false)}>
+                  Cancel
+                </button>
+                <button type="submit" className="up-save">
+                  <Save size={17} /> Save Changes
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="up-page">
@@ -359,6 +592,115 @@ export default function UserProfile() {
               </div>
             </section>
 
+            {/* ATTENDANCE & STREAK */}
+            <section className="up-section up-attendance-section">
+              <div className="up-section-title">
+                <div>
+                  <span className="up-overline">YOUR GYM ACTIVITY</span>
+                  <h2>Attendance & Streak</h2>
+                </div>
+                <CalendarCheck size={25} />
+              </div>
+
+              <div className="up-streak-stats">
+                <div className="up-streak-card up-current-streak">
+                  <div className="up-streak-icon"><Flame size={22} /></div>
+                  <div>
+                    <span>CURRENT STREAK</span>
+                    <strong>{calculateCurrentStreak(attendanceDates)} <small>days</small></strong>
+                  </div>
+                </div>
+                <div className="up-streak-card">
+                  <div className="up-streak-icon"><Award size={22} /></div>
+                  <div>
+                    <span>LONGEST STREAK</span>
+                    <strong>{calculateLongestStreak(attendanceDates)} <small>days</small></strong>
+                  </div>
+                </div>
+                <div className="up-streak-card">
+                  <div className="up-streak-icon"><CheckCircle size={22} /></div>
+                  <div>
+                    <span>TOTAL VISITS</span>
+                    <strong>{attendanceDates.length} <small>visits</small></strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="up-attendance-calendar">
+                <div className="up-calendar-heading">
+                  <div>
+                    <h3>Attendance Calendar</h3>
+                    <p>Green dates show your recorded gym visits</p>
+                  </div>
+                  <div className="up-calendar-controls">
+                    <button
+                      type="button"
+                      aria-label="Previous month"
+                      onClick={() => setAttendanceMonth((month) => new Date(month.getFullYear(), month.getMonth() - 1, 1))}
+                    >
+                      <ChevronLeft size={19} />
+                    </button>
+                    <strong>
+                      {attendanceMonth.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
+                    </strong>
+                    <button
+                      type="button"
+                      aria-label="Next month"
+                      disabled={
+                        attendanceMonth.getFullYear() === new Date().getFullYear() &&
+                        attendanceMonth.getMonth() === new Date().getMonth()
+                      }
+                      onClick={() => setAttendanceMonth((month) => new Date(month.getFullYear(), month.getMonth() + 1, 1))}
+                    >
+                      <ChevronRight size={19} />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="up-calendar-grid up-calendar-weekdays">
+                  {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
+                    <span key={day}>{day}</span>
+                  ))}
+                </div>
+
+                <div className="up-calendar-grid">
+                  {Array.from({ length: new Date(attendanceMonth.getFullYear(), attendanceMonth.getMonth(), 1).getDay() }).map((_, index) => (
+                    <span className="up-calendar-empty" key={`empty-${index}`} />
+                  ))}
+                  {Array.from({ length: new Date(attendanceMonth.getFullYear(), attendanceMonth.getMonth() + 1, 0).getDate() }).map((_, index) => {
+                    const day = index + 1;
+                    const date = new Date(attendanceMonth.getFullYear(), attendanceMonth.getMonth(), day);
+                    const key = dateKey(date);
+                    const attended = attendanceDates.includes(key);
+                    const isToday = key === dateKey(new Date());
+                    const isFuture = date > new Date(new Date().setHours(23, 59, 59, 999));
+
+                    return (
+                      <div
+                        key={key}
+                        className={`up-calendar-day ${attended ? "is-attended" : ""} ${isToday ? "is-today" : ""} ${isFuture ? "is-future" : ""}`}
+                        title={attended ? "Attendance recorded" : isFuture ? "Upcoming date" : "No attendance record"}
+                      >
+                        {day}
+                        {attended && <span />}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="up-calendar-legend">
+                  <span><i className="legend-attended" /> Attendance recorded</span>
+                  <span><i className="legend-missed" /> No record</span>
+                </div>
+                {attendanceDates.length === 0 && (
+                  <div className="up-attendance-empty">
+                    <CalendarDays size={20} />
+                    <p>No attendance records found yet. Your gym visits will appear here when the gym records your check-ins.</p>
+                  </div>
+                )}
+              </div>
+            </section>
+
             {/* DIET PLAN */}
             <section className="up-section">
               <div className="up-section-title">
@@ -464,139 +806,6 @@ export default function UserProfile() {
         </div>
       </div>
 
-      {/* EDIT PERSONAL DETAILS ONLY */}
-      {editing && (
-        <div className="up-modal-overlay" onClick={() => setEditing(false)}>
-          <div className="up-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="up-modal-heading">
-              <div>
-                <span>ACCOUNT SETTINGS</span>
-                <h2>Edit Personal Details</h2>
-              </div>
-              <button type="button" onClick={() => setEditing(false)}>
-                <X size={21} />
-              </button>
-            </div>
-
-            <form onSubmit={saveProfile}>
-              <label>
-                Full Name
-                <input
-                  name="name"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  required
-                />
-              </label>
-
-              <label>
-                Email Address
-                <input
-                  type="email"
-                  name="email"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  required
-                />
-              </label>
-
-              <label>
-                Age
-                <input
-                  type="number"
-                  name="age"
-                  min="1"
-                  value={form.age}
-                  onChange={(e) => setForm({ ...form, age: e.target.value })}
-                  required
-                />
-              </label>
-
-              <label>
-                Phone Number
-                <input
-                  name="phone"
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                />
-              </label>
-
-              <div className="up-form-subheading">Additional Profile Information</div>
-
-              <label>
-                Gender
-                <select
-                  name="gender"
-                  value={form.gender}
-                  onChange={(e) => setForm({ ...form, gender: e.target.value })}
-                >
-                  <option value="">Select gender</option>
-                  <option value="Female">Female</option>
-                  <option value="Male">Male</option>
-                  <option value="Prefer not to say">Prefer not to say</option>
-                </select>
-              </label>
-
-              <label>
-                City / Address
-                <input
-                  name="city"
-                  value={form.city}
-                  onChange={(e) => setForm({ ...form, city: e.target.value })}
-                  placeholder="Enter your city or address"
-                />
-              </label>
-
-              <label>
-                Date of Birth
-                <input
-                  type="date"
-                  name="dateOfBirth"
-                  value={form.dateOfBirth}
-                  onChange={(e) => setForm({ ...form, dateOfBirth: e.target.value })}
-                />
-              </label>
-
-              <div className="up-form-subheading">Emergency Contact</div>
-
-              <label>
-                Contact Person Name
-                <input
-                  name="emergencyContactName"
-                  value={form.emergencyContactName}
-                  onChange={(e) => setForm({ ...form, emergencyContactName: e.target.value })}
-                  placeholder="Enter emergency contact name"
-                />
-              </label>
-
-              <label>
-                Emergency Contact Number
-                <input
-                  type="tel"
-                  name="emergencyContactPhone"
-                  value={form.emergencyContactPhone}
-                  onChange={(e) => setForm({ ...form, emergencyContactPhone: e.target.value })}
-                  placeholder="e.g. +92 300 1234567"
-                />
-              </label>
-
-              <div className="up-readonly-note">
-                <ShieldCheck size={17} />
-                Trainer, membership and diet plan are managed by gym administration.
-              </div>
-
-              <div className="up-modal-actions">
-                <button type="button" className="up-cancel" onClick={() => setEditing(false)}>
-                  Cancel
-                </button>
-                <button type="submit" className="up-save">
-                  <Save size={17} /> Save Changes
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </main>
   );
 }

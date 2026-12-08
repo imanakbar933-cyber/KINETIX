@@ -4,7 +4,8 @@ import {
   User, Mail, Phone, CalendarDays, Award, Dumbbell,
   Users, Clock, ShieldCheck, Utensils, Flame, Beef,
   Droplets, Wheat, X, Activity, Briefcase, BadgeCheck,
-  ChevronRight, Edit3, Save
+  ChevronRight, Edit3, Save, ArrowLeft, ClipboardCheck,
+  CheckCircle2, XCircle, Clock3, TrendingUp
 } from "lucide-react";
 import "./TrainerProfile.css";
 
@@ -95,6 +96,21 @@ const defaultMembers = [
   }
 ];
 
+function getToday() {
+  const date = new Date();
+  const offset = date.getTimezoneOffset();
+  return new Date(date.getTime() - offset * 60000)
+    .toISOString().split("T")[0];
+}
+
+function getDateBefore(days) {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  const offset = date.getTimezoneOffset();
+  return new Date(date.getTime() - offset * 60000)
+    .toISOString().split("T")[0];
+}
+
 function readStorage(key, fallback) {
   try {
     const saved = localStorage.getItem(key);
@@ -102,6 +118,176 @@ function readStorage(key, fallback) {
   } catch {
     return fallback;
   }
+}
+
+// Demo attendance records.
+// Later admin dashboard can update this same structure.
+function createDemoAttendance() {
+  const statuses = [
+    "Present",
+    "Present",
+    "Late",
+    "Present",
+    "Present",
+    "Absent",
+    "Present"
+  ];
+
+  const trainer = {};
+  statuses.forEach((status, index) => {
+    trainer[getDateBefore(index)] = status;
+  });
+
+  const members = {
+    1: {},
+    2: {},
+    3: {}
+  };
+
+  const memberStatuses = {
+    1: ["Present", "Present", "Absent", "Present", "Late", "Present", "Present"],
+    2: ["Present", "Late", "Present", "Present", "Present", "Absent", "Present"],
+    3: ["Absent", "Present", "Present", "Late", "Present", "Present", "Present"]
+  };
+
+  Object.entries(memberStatuses).forEach(([memberId, records]) => {
+    records.forEach((status, index) => {
+      members[memberId][getDateBefore(index)] = status;
+    });
+  });
+
+  return { trainer, members };
+}
+
+function calculateAttendance(records = {}) {
+  const values = Object.values(records);
+  const present = values.filter(status => status === "Present").length;
+  const absent = values.filter(status => status === "Absent").length;
+  const late = values.filter(status => status === "Late").length;
+  const total = values.length;
+  const percentage = total
+    ? Math.round(((present + late) / total) * 100)
+    : 0;
+
+  const sortedDates = Object.keys(records).sort((a, b) => b.localeCompare(a));
+
+  let streak = 0;
+  let expectedDate = getToday();
+
+  for (const date of sortedDates) {
+    if (date !== expectedDate) break;
+
+    const status = records[date];
+    if (status !== "Present" && status !== "Late") break;
+
+    streak++;
+
+    const previous = new Date(`${expectedDate}T12:00:00`);
+    previous.setDate(previous.getDate() - 1);
+
+    const offset = previous.getTimezoneOffset();
+    expectedDate = new Date(previous.getTime() - offset * 60000)
+      .toISOString().split("T")[0];
+  }
+
+  return { present, absent, late, total, percentage, streak };
+}
+
+function formatDate(dateString) {
+  if (!dateString) return "-";
+
+  return new Date(`${dateString}T12:00:00`).toLocaleDateString(
+    "en-GB",
+    { day: "2-digit", month: "short", year: "numeric" }
+  );
+}
+
+function StatusBadge({ status }) {
+  return (
+    <span className={`tp-attendance-status ${status?.toLowerCase() || "not-marked"}`}>
+      {status || "Not Marked"}
+    </span>
+  );
+}
+
+function AttendanceSummary({ records }) {
+  const stats = calculateAttendance(records);
+
+  return (
+    <>
+      <div className="tp-attendance-stats">
+        <div className="tp-attendance-stat present">
+          <CheckCircle2 />
+          <div>
+            <strong>{stats.present}</strong>
+            <span>Present Days</span>
+          </div>
+        </div>
+
+        <div className="tp-attendance-stat absent">
+          <XCircle />
+          <div>
+            <strong>{stats.absent}</strong>
+            <span>Absent Days</span>
+          </div>
+        </div>
+
+        <div className="tp-attendance-stat late">
+          <Clock3 />
+          <div>
+            <strong>{stats.late}</strong>
+            <span>Late Days</span>
+          </div>
+        </div>
+
+        <div className="tp-attendance-stat unmarked">
+          <TrendingUp />
+          <div>
+            <strong>{stats.percentage}%</strong>
+            <span>Attendance</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="tp-attendance-extra-stats">
+        <div>
+          <span>Current Streak</span>
+          <strong>{stats.streak} Days</strong>
+        </div>
+        <div>
+          <span>Total Recorded Days</span>
+          <strong>{stats.total} Days</strong>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function AttendanceHistory({ records }) {
+  const entries = Object.entries(records || {})
+    .sort(([a], [b]) => b.localeCompare(a));
+
+  if (!entries.length) {
+    return (
+      <p className="tp-empty-attendance">
+        No attendance records available yet.
+      </p>
+    );
+  }
+
+  return (
+    <div className="tp-own-history-list">
+      {entries.map(([date, status]) => (
+        <div className="tp-own-history-row" key={date}>
+          <div>
+            <CalendarDays size={18} />
+            <strong>{formatDate(date)}</strong>
+          </div>
+          <StatusBadge status={status} />
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export default function TrainerProfile() {
@@ -122,7 +308,16 @@ export default function TrainerProfile() {
   const [editDiet, setEditDiet] = useState(null);
   const [dietForm, setDietForm] = useState(null);
 
+  const attendanceFallback = createDemoAttendance();
+
+  const [attendanceRecords] = useState(() =>
+    readStorage("kinetix-trainer-attendance-records", attendanceFallback)
+  );
+
   const assignedMembers = Array.isArray(members) ? members : [];
+
+  const trainerRecords = attendanceRecords?.trainer || {};
+  const memberRecords = attendanceRecords?.members || {};
 
   // PROFILE FUNCTIONS
 
@@ -154,7 +349,7 @@ export default function TrainerProfile() {
     }
   };
 
-  // OPEN MEMBER DIET EDITOR
+  // DIET EDIT SCREEN
 
   const handleEditDiet = (member) => {
     setDietForm({
@@ -177,18 +372,10 @@ export default function TrainerProfile() {
     setEditDiet(member.id);
   };
 
-  // DIET INPUT HANDLER
-
   const handleDietChange = (e) => {
     const { name, value } = e.target;
-
-    setDietForm(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setDietForm(prev => ({ ...prev, [name]: value }));
   };
-
-  // MEAL INPUT HANDLER
 
   const handleMealChange = (index, value) => {
     setDietForm(prev => ({
@@ -199,15 +386,13 @@ export default function TrainerProfile() {
     }));
   };
 
-  // SAVE UPDATED DIET
-
   const handleSaveDiet = () => {
     if (!dietForm.name.trim()) {
       alert("Please enter diet plan name.");
       return;
     }
 
-    const updatedMembers = members.map(member =>
+    const updatedMembers = assignedMembers.map(member =>
       member.id === editDiet
         ? { ...member, diet: { ...dietForm } }
         : member
@@ -226,6 +411,229 @@ export default function TrainerProfile() {
       alert("Unable to save diet plan.");
     }
   };
+
+  // EDIT PROFILE SCREEN
+
+  if (editProfile) {
+    return (
+      <div className="tp-page">
+        <div className="tp-edit-screen">
+          <div className="tp-edit-screen-top">
+            <button
+              className="tp-back-btn"
+              onClick={() => setEditProfile(false)}
+            >
+              <ArrowLeft size={19} />
+              Back to Profile
+            </button>
+            <span className="tp-tag">KINETIX FITNESS CLUB</span>
+          </div>
+
+          <div className="tp-edit-screen-heading">
+            <div>
+              <small>TRAINER SETTINGS</small>
+              <h1>Edit My Profile</h1>
+              <p>Update your personal and professional information</p>
+            </div>
+          </div>
+
+          <div className="tp-edit-screen-card">
+            <div className="tp-edit-section-title">
+              <h2>Personal & Professional Details</h2>
+              <p>Update your trainer account information below.</p>
+            </div>
+
+            <div className="tp-edit-grid">
+              {[
+                ["Full Name", "name"],
+                ["Email Address", "email"],
+                ["Phone Number", "phone"],
+                ["Designation", "role"],
+                ["Specialization", "specialization"],
+                ["Experience", "experience"],
+                ["Certification", "certification"],
+                ["Working Hours", "workingHours"],
+                ["Availability", "availability"],
+                ["Profile Image URL", "image"]
+              ].map(([label, name]) => (
+                <label
+                  className={name === "image" ? "tp-full-width" : ""}
+                  key={name}
+                >
+                  {label}
+                  <input
+                    name={name}
+                    type={name === "email" ? "email" : "text"}
+                    value={editForm[name] || ""}
+                    onChange={handleChange}
+                    placeholder={`Enter ${label.toLowerCase()}`}
+                  />
+                </label>
+              ))}
+            </div>
+
+            <div className="tp-edit-screen-actions">
+              <button
+                className="tp-cancel-btn"
+                onClick={() => setEditProfile(false)}
+              >
+                Cancel
+              </button>
+              <button className="tp-save-btn" onClick={handleSave}>
+                <Save size={18} />
+                Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // EDIT DIET SCREEN
+
+  if (editDiet !== null && dietForm) {
+    const editingMember = assignedMembers.find(
+      member => member.id === editDiet
+    );
+
+    return (
+      <div className="tp-page">
+        <div className="tp-edit-screen">
+          <div className="tp-edit-screen-top">
+            <button
+              className="tp-back-btn"
+              onClick={() => {
+                setEditDiet(null);
+                setDietForm(null);
+              }}
+            >
+              <ArrowLeft size={19} />
+              Back to Members
+            </button>
+            <span className="tp-tag">KINETIX FITNESS CLUB</span>
+          </div>
+
+          <div className="tp-edit-screen-heading">
+            <div>
+              <small>MEMBER NUTRITION</small>
+              <h1>Edit Assigned Diet Plan</h1>
+              <p>Update diet plan for {editingMember?.name}</p>
+            </div>
+          </div>
+
+          <div className="tp-edit-screen-card">
+            <div className="tp-edit-section-title">
+              <h2>Diet Plan Information</h2>
+              <p>Manage calories, nutrients and daily meal schedule.</p>
+            </div>
+
+            <div className="tp-edit-grid">
+              <label className="tp-full-width">
+                Diet Plan Name
+                <input
+                  name="name"
+                  value={dietForm.name}
+                  onChange={handleDietChange}
+                  placeholder="Enter diet plan name"
+                />
+              </label>
+
+              <label>
+                Daily Calories (kcal)
+                <input
+                  type="number"
+                  min="0"
+                  name="calories"
+                  value={dietForm.calories}
+                  onChange={handleDietChange}
+                />
+              </label>
+
+              <label>
+                Protein (grams)
+                <input
+                  type="number"
+                  min="0"
+                  name="protein"
+                  value={dietForm.protein}
+                  onChange={handleDietChange}
+                />
+              </label>
+
+              <label>
+                Carbohydrates (grams)
+                <input
+                  type="number"
+                  min="0"
+                  name="carbs"
+                  value={dietForm.carbs}
+                  onChange={handleDietChange}
+                />
+              </label>
+
+              <label>
+                Fats (grams)
+                <input
+                  type="number"
+                  min="0"
+                  name="fats"
+                  value={dietForm.fats}
+                  onChange={handleDietChange}
+                />
+              </label>
+
+              <label className="tp-full-width">
+                Daily Water Intake
+                <input
+                  name="water"
+                  value={dietForm.water}
+                  onChange={handleDietChange}
+                  placeholder="e.g. 3 Litres"
+                />
+              </label>
+            </div>
+
+            <h3 className="tp-meal-heading">Daily Meal Schedule</h3>
+
+            <div className="tp-edit-meals">
+              {dietForm.meals.map((meal, index) => (
+                <div className="tp-edit-meal" key={index}>
+                  <label>
+                    {meal.time}
+                    <textarea
+                      value={meal.food}
+                      onChange={e =>
+                        handleMealChange(index, e.target.value)
+                      }
+                      placeholder={`Enter ${meal.time} details`}
+                      rows={3}
+                    />
+                  </label>
+                </div>
+              ))}
+            </div>
+
+            <div className="tp-edit-screen-actions">
+              <button
+                className="tp-cancel-btn"
+                onClick={() => {
+                  setEditDiet(null);
+                  setDietForm(null);
+                }}
+              >
+                Cancel
+              </button>
+              <button className="tp-save-btn" onClick={handleSaveDiet}>
+                <Save size={18} />
+                Save Diet Plan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="tp-page">
@@ -269,7 +677,6 @@ export default function TrainerProfile() {
             <BadgeCheck size={19} />
             Verified Trainer
           </div>
-
           <button className="tp-edit-btn" onClick={handleEdit}>
             <Edit3 size={17} />
             Edit Profile
@@ -407,13 +814,13 @@ export default function TrainerProfile() {
         </div>
       </div>
 
-      {/* ASSIGNED MEMBERS */}
+      {/* MEMBERS AND ATTENDANCE */}
 
       <div className="tp-section tp-members-section">
         <div className="tp-members-heading">
           <div>
             <h2>My Assigned Members</h2>
-            <p>Members and their assigned diet plans</p>
+            <p>Members, attendance records and assigned diet plans</p>
           </div>
 
           <span className="tp-count">
@@ -430,6 +837,20 @@ export default function TrainerProfile() {
           </button>
 
           <button
+            className={activeTab === "attendance" ? "active" : ""}
+            onClick={() => setActiveTab("attendance")}
+          >
+            <ClipboardCheck size={17} /> My Attendance
+          </button>
+
+          <button
+            className={activeTab === "memberAttendance" ? "active" : ""}
+            onClick={() => setActiveTab("memberAttendance")}
+          >
+            <Users size={17} /> Members Attendance
+          </button>
+
+          <button
             className={activeTab === "diet" ? "active" : ""}
             onClick={() => setActiveTab("diet")}
           >
@@ -437,18 +858,16 @@ export default function TrainerProfile() {
           </button>
         </div>
 
-        {/* MEMBER CARDS */}
+        {/* MEMBERS TAB */}
 
         {activeTab === "members" && (
           <div className="tp-member-grid">
             {assignedMembers.map(member => (
               <div className="tp-member-card" key={member.id}>
-
                 <div className="tp-member-top">
                   <div className="tp-member-avatar">
                     {member.name?.charAt(0) || "M"}
                   </div>
-
                   <div>
                     <h3>{member.name}</h3>
                     <p>{member.email}</p>
@@ -460,12 +879,10 @@ export default function TrainerProfile() {
                     <span>Membership</span>
                     <strong>{member.membership}</strong>
                   </div>
-
                   <div>
                     <span>Expiry Date</span>
                     <strong>{member.expiry}</strong>
                   </div>
-
                   <div>
                     <span>Fitness Goal</span>
                     <strong>{member.goal}</strong>
@@ -477,9 +894,7 @@ export default function TrainerProfile() {
                     <Utensils size={19} />
                     <div>
                       <small>Assigned Diet Plan</small>
-                      <strong>
-                        {member.diet?.name || "No diet assigned"}
-                      </strong>
+                      <strong>{member.diet?.name || "No diet assigned"}</strong>
                     </div>
                   </div>
 
@@ -503,13 +918,95 @@ export default function TrainerProfile() {
                     {member.diet ? "Edit Diet Plan" : "Assign Diet Plan"}
                   </button>
                 </div>
-
               </div>
             ))}
           </div>
         )}
 
-        {/* DIET PLANS TAB */}
+        {/* TRAINER ATTENDANCE - VIEW ONLY */}
+
+        {activeTab === "attendance" && (
+          <div className="tp-attendance">
+            <div className="tp-attendance-top">
+              <div>
+                <h3>My Attendance Overview</h3>
+                <p>Your attendance record maintained by the administration.</p>
+              </div>
+              <span className="tp-admin-managed">
+                <ShieldCheck size={17} />
+                Admin Managed
+              </span>
+            </div>
+
+            <AttendanceSummary records={trainerRecords} />
+
+            <div className="tp-own-history">
+              <h3>My Attendance History</h3>
+              <p className="tp-attendance-subtitle">
+                Date-wise attendance records
+              </p>
+              <AttendanceHistory records={trainerRecords} />
+            </div>
+          </div>
+        )}
+
+        {/* MEMBERS ATTENDANCE - VIEW ONLY */}
+
+        {activeTab === "memberAttendance" && (
+          <div className="tp-attendance">
+            <div className="tp-attendance-top">
+              <div>
+                <h3>Assigned Members Attendance</h3>
+                <p>View attendance records of your assigned members.</p>
+              </div>
+              <span className="tp-admin-managed">
+                <ShieldCheck size={17} />
+                Admin Managed
+              </span>
+            </div>
+
+            {assignedMembers.length ? (
+              <div className="tp-member-attendance-list">
+                {assignedMembers.map(member => {
+                  const records = memberRecords[member.id] || {};
+                  const stats = calculateAttendance(records);
+
+                  return (
+                    <div className="tp-member-attendance-card" key={member.id}>
+                      <div className="tp-member-attendance-heading">
+                        <div className="tp-member-top">
+                          <div className="tp-member-avatar">
+                            {member.name?.charAt(0) || "M"}
+                          </div>
+                          <div>
+                            <h3>{member.name}</h3>
+                            <p>{member.email}</p>
+                          </div>
+                        </div>
+                        <span className="tp-attendance-percentage">
+                          {stats.percentage}% Attendance
+                        </span>
+                      </div>
+
+                      <AttendanceSummary records={records} />
+
+                      <div className="tp-member-history">
+                        <h4>Attendance History</h4>
+                        <AttendanceHistory records={records} />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="tp-empty-attendance">
+                No assigned members available.
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* DIET TAB */}
 
         {activeTab === "diet" && (
           <div className="tp-diet-table">
@@ -519,17 +1016,11 @@ export default function TrainerProfile() {
                   <strong>{member.name}</strong>
                   <small>{member.goal}</small>
                 </div>
-
                 <div>
                   <strong>{member.diet?.name || "Not Assigned"}</strong>
-                  <small>
-                    {member.diet?.calories || 0} kcal / day
-                  </small>
+                  <small>{member.diet?.calories || 0} kcal / day</small>
                 </div>
-
-                <button
-                  onClick={() => handleEditDiet(member)}
-                >
+                <button onClick={() => handleEditDiet(member)}>
                   {member.diet ? "Edit Plan" : "Assign Plan"}
                 </button>
               </div>
@@ -538,208 +1029,7 @@ export default function TrainerProfile() {
         )}
       </div>
 
-      {/* EDIT PROFILE MODAL */}
-
-      {editProfile && (
-        <div className="tp-modal-overlay">
-          <div className="tp-edit-modal">
-
-            <div className="tp-modal-heading">
-              <div>
-                <small>TRAINER SETTINGS</small>
-                <h2>Edit My Profile</h2>
-                <p>Update your personal and professional information</p>
-              </div>
-
-              <button onClick={() => setEditProfile(false)}>
-                <X />
-              </button>
-            </div>
-
-            <div className="tp-edit-grid">
-              {[
-                ["Full Name", "name"],
-                ["Email Address", "email"],
-                ["Phone Number", "phone"],
-                ["Designation", "role"],
-                ["Specialization", "specialization"],
-                ["Experience", "experience"],
-                ["Certification", "certification"],
-                ["Working Hours", "workingHours"],
-                ["Availability", "availability"],
-                ["Profile Image URL", "image"]
-              ].map(([label, name]) => (
-                <label
-                  className={name === "image" ? "tp-full-width" : ""}
-                  key={name}
-                >
-                  {label}
-                  <input
-                    name={name}
-                    type={name === "email" ? "email" : "text"}
-                    value={editForm[name] || ""}
-                    onChange={handleChange}
-                  />
-                </label>
-              ))}
-            </div>
-
-            <div className="tp-edit-actions">
-              <button
-                className="tp-cancel-btn"
-                onClick={() => setEditProfile(false)}
-              >
-                Cancel
-              </button>
-
-              <button className="tp-save-btn" onClick={handleSave}>
-                <Save size={17} />
-                Save Changes
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
-
-      {/* EDIT DIET MODAL */}
-
-      {editDiet !== null && dietForm && (
-        <div className="tp-modal-overlay">
-          <div className="tp-edit-modal">
-
-            <div className="tp-modal-heading">
-              <div>
-                <small>MEMBER NUTRITION</small>
-                <h2>Edit Assigned Diet</h2>
-                <p>
-                  {assignedMembers.find(m => m.id === editDiet)?.name}
-                </p>
-              </div>
-
-              <button
-                onClick={() => {
-                  setEditDiet(null);
-                  setDietForm(null);
-                }}
-              >
-                <X />
-              </button>
-            </div>
-
-            <div className="tp-edit-grid">
-
-              <label className="tp-full-width">
-                Diet Plan Name
-                <input
-                  name="name"
-                  value={dietForm.name}
-                  onChange={handleDietChange}
-                />
-              </label>
-
-              <label>
-                Daily Calories (kcal)
-                <input
-                  type="number"
-                  min="0"
-                  name="calories"
-                  value={dietForm.calories}
-                  onChange={handleDietChange}
-                />
-              </label>
-
-              <label>
-                Protein (grams)
-                <input
-                  type="number"
-                  min="0"
-                  name="protein"
-                  value={dietForm.protein}
-                  onChange={handleDietChange}
-                />
-              </label>
-
-              <label>
-                Carbohydrates (grams)
-                <input
-                  type="number"
-                  min="0"
-                  name="carbs"
-                  value={dietForm.carbs}
-                  onChange={handleDietChange}
-                />
-              </label>
-
-              <label>
-                Fats (grams)
-                <input
-                  type="number"
-                  min="0"
-                  name="fats"
-                  value={dietForm.fats}
-                  onChange={handleDietChange}
-                />
-              </label>
-
-              <label className="tp-full-width">
-                Daily Water Intake
-                <input
-                  name="water"
-                  value={dietForm.water}
-                  onChange={handleDietChange}
-                  placeholder="e.g. 3 Litres"
-                />
-              </label>
-
-            </div>
-
-            <h3 className="tp-meal-heading">Daily Meal Schedule</h3>
-
-            <div className="tp-edit-meals">
-              {dietForm.meals.map((meal, index) => (
-                <div className="tp-edit-meal" key={index}>
-                  <label>
-                    {meal.time}
-
-                    <textarea
-                      value={meal.food}
-                      onChange={e =>
-                        handleMealChange(index, e.target.value)
-                      }
-                      placeholder={`Enter ${meal.time} details`}
-                      rows={2}
-                    />
-                  </label>
-                </div>
-              ))}
-            </div>
-
-            <div className="tp-edit-actions">
-              <button
-                className="tp-cancel-btn"
-                onClick={() => {
-                  setEditDiet(null);
-                  setDietForm(null);
-                }}
-              >
-                Cancel
-              </button>
-
-              <button
-                className="tp-save-btn"
-                onClick={handleSaveDiet}
-              >
-                <Save size={17} />
-                Save Diet Plan
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
-
-      {/* VIEW DIET DETAILS MODAL */}
+      {/* VIEW DIET DETAILS */}
 
       {selectedDiet && (
         <div
@@ -750,14 +1040,12 @@ export default function TrainerProfile() {
             className="tp-diet-modal"
             onClick={e => e.stopPropagation()}
           >
-
             <div className="tp-modal-heading">
               <div>
                 <small>MEMBER DIET DETAILS</small>
                 <h2>{selectedDiet.name}</h2>
                 <p>Assigned to {selectedDiet.memberName}</p>
               </div>
-
               <button onClick={() => setSelectedDiet(null)}>
                 <X />
               </button>
@@ -769,19 +1057,16 @@ export default function TrainerProfile() {
                 <strong>{selectedDiet.calories}</strong>
                 <span>Calories</span>
               </div>
-
               <div>
                 <Beef />
                 <strong>{selectedDiet.protein}g</strong>
                 <span>Protein</span>
               </div>
-
               <div>
                 <Wheat />
                 <strong>{selectedDiet.carbs}g</strong>
                 <span>Carbs</span>
               </div>
-
               <div>
                 <Activity />
                 <strong>{selectedDiet.fats}g</strong>
@@ -815,11 +1100,9 @@ export default function TrainerProfile() {
             >
               Close Details
             </button>
-
           </div>
         </div>
       )}
-
     </div>
   );
 }

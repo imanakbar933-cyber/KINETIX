@@ -905,13 +905,13 @@ function WorkoutPlan() {
 
       <div className="workout-header">
         <div>
-          <span className="workout-eyebrow">
+          {/* <span className="workout-eyebrow">
             KINETIX FITNESS CLUB / MANAGEMENT
-          </span>
+          </span> */}
 
           <h1>WORKOUT <span>PLANS</span></h1>
 
-          <p>Manage weekly training schedules and member workouts.</p>
+          {/* <p>Manage weekly training schedules and member workouts.</p> */}
         </div>
 
         <div className="workout-header-actions">
