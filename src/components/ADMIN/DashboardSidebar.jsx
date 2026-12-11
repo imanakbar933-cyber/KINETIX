@@ -206,7 +206,7 @@ const DashboardSidebar = ({
               EXERCISES DROPDOWN
           ========================================= */}
           <div className="dash-exercises-dropdown">
-            <button
+            {/* <button
               type="button"
               className={`dash-menu-item dash-exercises-toggle ${
                 isExerciseActive ? "active" : ""
@@ -223,7 +223,7 @@ const DashboardSidebar = ({
                   isExercisesOpen ? "open" : ""
                 }`}
               />
-            </button>
+            </button> */}
 
             {isExercisesOpen && (
               <div className="dash-exercises-submenu">
@@ -284,26 +284,26 @@ const DashboardSidebar = ({
             <span>Services</span>
           </Link>
 
-          <Link
+          {/* <Link
             to="/dashboard/staff"
             className={isActive("/dashboard/staff")}
           >
             <Briefcase size={20} />
             <span>Staff</span>
-          </Link>
+          </Link> */}
 
-          <Link to="/billing" className={isActive("/billing")}>
+          {/* <Link to="/billing" className={isActive("/billing")}>
             <FileText size={20} />
             <span>Point of Sale</span>
-          </Link>
+          </Link> */}
 
-          <Link
+          {/* <Link
             to="/locker-management"
             className={isActive("/locker-management")}
           >
             <LockKeyhole size={20} />
             <span>Locker Management</span>
-          </Link>
+          </Link> */}
 
           <Link to="/reports" className={isActive("/reports")}>
             <BarChart2 size={20} />

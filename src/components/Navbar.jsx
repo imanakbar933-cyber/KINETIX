@@ -1,5 +1,6 @@
+// src/components/Navbar/Navbar.jsx  (apni existing Navbar.jsx ki jagah replace karein)
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
 
 const defaultPalettes = {
@@ -85,15 +86,39 @@ function getSavedSettings() {
   }
 }
 
+<<<<<<< HEAD
 const DESKTOP_MIN = 1281;
+=======
+/* Kisi bhi scroller (window ya koi element) ka scroll top aur max nikalna */
+function readScroller(target) {
+  const isDocument =
+    !target ||
+    target === document ||
+    target === window ||
+    target === document.documentElement ||
+    target === document.body;
+
+  if (isDocument) {
+    const el = document.scrollingElement || document.documentElement;
+    return { top: el.scrollTop, max: el.scrollHeight - el.clientHeight };
+  }
+
+  return {
+    top: target.scrollTop,
+    max: target.scrollHeight - target.clientHeight,
+  };
+}
+>>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
 
 function Navbar() {
+  const { pathname } = useLocation();
   const [savedSettings] = useState(getSavedSettings);
 
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
 
   const [theme, setTheme] = useState(savedSettings.theme);
   const [palettes, setPalettes] = useState(savedSettings.palettes);
@@ -105,11 +130,17 @@ function Navbar() {
     ...savedSettings.palettes[savedSettings.theme],
   });
 
+<<<<<<< HEAD
   const headerRef = useRef(null);
   const bodyRef = useRef(null);
   const dropdownRef = useRef(null);
   const closeTimer = useRef(null);
   const lastScrollY = useRef(0);
+=======
+  const closeTimer = useRef(null);
+  const progressRef = useRef(null);
+  const loginRef = useRef(null);
+>>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
 
   /* ---------------- THEME VARIABLES ---------------- */
   useEffect(() => {
@@ -206,6 +237,7 @@ function Navbar() {
 
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
+<<<<<<< HEAD
   /* ---------------- SCROLL HIDE / SHOW ---------------- */
   useEffect(() => {
     lastScrollY.current = window.scrollY;
@@ -224,10 +256,19 @@ function Navbar() {
 
       lastScrollY.current = y;
     };
+=======
+  /* ---------------- SCROLL + BOTTOM PROGRESS LINE ----------------
+     Window ya koi bhi bara scroll container ho, line dono ka scroll sunti hai.
+     Capture mode isi liye use kiya hai (element ke scroll event bubble nahi hote). */
+  useEffect(() => {
+    const apply = (target) => {
+      const { top, max } = readScroller(target);
+      const progress = max > 0 ? Math.min(Math.max(top / max, 0), 1) : 0;
+>>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+      setScrolled(top > 50);
 
+<<<<<<< HEAD
     return () => window.removeEventListener("scroll", handleScroll);
   }, [menuOpen, dropdownOpen, customizerOpen]);
 
@@ -244,15 +285,60 @@ function Navbar() {
 
   /* ---------------- SPOTLIGHT + GENTLE TILT ---------------- */
   const rafRef = useRef(0);
+=======
+      if (progressRef.current) {
+        progressRef.current.style.setProperty("--scroll-progress", progress);
+      }
+    };
 
-  const handleTilt = (e) => {
-    const header = headerRef.current;
-    const body = bodyRef.current;
+    const handleScroll = (e) => {
+      const target = e.target;
 
-    if (!header || !body) return;
-    if (window.innerWidth < DESKTOP_MIN) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (
+        target &&
+        target.nodeType === 1 &&
+        target !== document.documentElement &&
+        target !== document.body
+      ) {
+        // Navbar / modal ke andar ka scroll ignore karo
+        if (target.closest(".navbar, .theme-modal")) return;
+        // Chhote scroll boxes ignore karo, sirf page jitna bara scroller lo
+        if (target.clientHeight < window.innerHeight * 0.5) return;
+      }
 
+      apply(target);
+    };
+
+    const handleResize = () => apply(document);
+
+    document.addEventListener("scroll", handleScroll, {
+      passive: true,
+      capture: true,
+    });
+    window.addEventListener("resize", handleResize);
+    apply(document);
+
+    return () => {
+      document.removeEventListener("scroll", handleScroll, { capture: true });
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  /* Page (route) badalne par line dobara calculate hoti hai */
+  useEffect(() => {
+    const refresh = () => {
+      const { top, max } = readScroller(document);
+      const progress = max > 0 ? Math.min(Math.max(top / max, 0), 1) : 0;
+>>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
+
+      setScrolled(top > 50);
+
+      if (progressRef.current) {
+        progressRef.current.style.setProperty("--scroll-progress", progress);
+      }
+    };
+
+<<<<<<< HEAD
     const { clientX, clientY } = e;
     if (rafRef.current) return;
 
@@ -268,24 +354,45 @@ function Navbar() {
       body.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
     });
   };
+=======
+    refresh();
+    const t1 = setTimeout(refresh, 150);
+    const t2 = setTimeout(refresh, 600);
 
-  const resetTilt = () => {
-    cancelAnimationFrame(rafRef.current);
-    rafRef.current = 0;
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [pathname]);
 
-    const body = bodyRef.current;
-    if (!body) return;
+  /* ---------------- LOGIN DROPDOWN: OUTSIDE CLICK + ESC ---------------- */
+  useEffect(() => {
+    if (!loginOpen) return undefined;
+>>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
 
-    body.style.setProperty("--rx", "0deg");
-    body.style.setProperty("--ry", "0deg");
-    body.style.setProperty("--mx", "50%");
-    body.style.setProperty("--my", "50%");
-  };
+    const handleOutside = (e) => {
+      if (loginRef.current && !loginRef.current.contains(e.target)) {
+        setLoginOpen(false);
+      }
+    };
+    const handleEsc = (e) => {
+      if (e.key === "Escape") setLoginOpen(false);
+    };
+
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEsc);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEsc);
+    };
+  }, [loginOpen]);
 
   /* ---------------- NAV HANDLERS ---------------- */
   const handleHomeClick = () => {
     setMenuOpen(false);
     setDropdownOpen(false);
+    setLoginOpen(false);
 
     setTimeout(() => {
       window.dispatchEvent(new Event("triggerHomeAnimation"));
@@ -295,6 +402,7 @@ function Navbar() {
   const handleNavigation = () => {
     setMenuOpen(false);
     setDropdownOpen(false);
+    setLoginOpen(false);
   };
 
   const accentPresets = [
@@ -308,6 +416,7 @@ function Navbar() {
 
   return (
     <>
+<<<<<<< HEAD
       <header
         ref={headerRef}
         className={`navbar ${scrolled ? "navbar-scrolled" : ""} ${
@@ -319,6 +428,10 @@ function Navbar() {
         <div ref={bodyRef} className="navbar-body">
           <div className="navbar-glass" aria-hidden="true" />
 
+=======
+      <header className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
+        <div className="navbar-body">
+>>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
           <div className="navbar-container">
             <div className="navbar-left">
               <Link
@@ -345,7 +458,7 @@ function Navbar() {
             </div>
 
             <nav className={`navbar-menu ${menuOpen ? "menu-open" : ""}`}>
-              <Link to="/" className="hit" onClick={handleHomeClick}>
+               <Link to="/" className="hit" onClick={handleNavigation}>
                 <span className="nav-link">Home</span>
               </Link>
 
@@ -376,6 +489,7 @@ function Navbar() {
                   >
                     Trainers
                   </Link>
+<<<<<<< HEAD
 
                   <Link
                     to="/ClassroomPage"
@@ -406,15 +520,30 @@ function Navbar() {
                     className="dropdown-item"
                     onClick={handleNavigation}
                   >
+=======
+                  <Link to="/ClassroomPage" className="dropdown-item" onClick={handleNavigation}>
+                    Classes
+                  </Link>
+                  <Link to="/schedules" className="dropdown-item" onClick={handleNavigation}>
+                    Schedules
+                  </Link>
+                  <Link to="/GalleryPage" className="dropdown-item" onClick={handleNavigation}>
+                    Gallery
+                  </Link>
+                  <Link to="/faqpage" className="dropdown-item" onClick={handleNavigation}>
+>>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
                     FAQs
                   </Link>
                 </div>
               </div>
 
+<<<<<<< HEAD
               <Link to="/dashboard" className="hit" onClick={handleNavigation}>
                 <span className="nav-link dashboard-link">Dashboard</span>
               </Link>
 
+=======
+>>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
               <Link to="/plans" className="hit" onClick={handleNavigation}>
                 <span className="nav-link">Membership</span>
               </Link>
@@ -424,18 +553,28 @@ function Navbar() {
               </Link>
 
               <div className="mobile-auth">
+<<<<<<< HEAD
                 <Link to="/login" onClick={handleNavigation}>
                   Login
                 </Link>
                 <Link to="/signup" onClick={handleNavigation}>
                   Register ↗
                 </Link>
+=======
+                <Link to="/dashboard" onClick={handleNavigation}>Dashboard</Link>
+                <Link to="/login" onClick={handleNavigation}>Login</Link>
+                <Link to="/signup" onClick={handleNavigation}>Register ↗</Link>
+>>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
               </div>
             </nav>
 
             <div className="navbar-right">
+<<<<<<< HEAD
               <button
                 type="button"
+=======
+              {/* <button
+>>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
                 className="hit"
                 onClick={openCustomizer}
                 aria-label="Open theme customizer"
@@ -443,31 +582,62 @@ function Navbar() {
               >
                 <span className="theme-toggle-btn">
                   {theme === "light" ? (
+<<<<<<< HEAD
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
                     >
+=======
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+>>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
                       <circle cx="12" cy="12" r="5" />
                       <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
                     </svg>
                   ) : (
+<<<<<<< HEAD
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
                     >
+=======
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+>>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
                       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                     </svg>
                   )}
                 </span>
-              </button>
+              </button> */}
 
-              <Link to="/login" className="hit hit-auth" onClick={handleNavigation}>
-                <span className="login-nav-button">Login</span>
-              </Link>
+              <div
+                className={`login-dropdown ${loginOpen ? "open" : ""}`}
+                ref={loginRef}
+              >
+                <Link to="/login" className="hit hit-auth" onClick={handleNavigation}>
+                  <span className="login-nav-button">Login</span>
+                </Link>
+
+                <button
+                  className="hit login-caret-hit"
+                  onClick={() => setLoginOpen((prev) => !prev)}
+                  aria-label="Open account menu"
+                  aria-expanded={loginOpen}
+                  aria-haspopup="true"
+                >
+                  <span className="login-caret">
+                    <span className="login-caret-arrow">▼</span>
+                  </span>
+                </button>
+
+                <div className={`dropdown-menu login-menu ${loginOpen ? "show" : ""}`}>
+                  <Link to="/dashboard" className="dropdown-item" onClick={handleNavigation}>
+                    Dashboard
+                  </Link>
+                </div>
+              </div>
 
               <Link to="/signup" className="hit hit-auth" onClick={handleNavigation}>
                 <span className="register-button">
@@ -488,6 +658,11 @@ function Navbar() {
               </button>
             </div>
           </div>
+        </div>
+
+        {/* Navbar ke neeche border par scroll progress line */}
+        <div className="navbar-progress" ref={progressRef} aria-hidden="true">
+          <span className="navbar-progress-fill" />
         </div>
       </header>
 
