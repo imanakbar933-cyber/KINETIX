@@ -42,7 +42,7 @@
 .outline-text {
   color: transparent;
   -webkit-text-stroke: 3px var(--accent);
-  font-size: clamp(120px, 7vw, 120px); 
+  font-size: clamp(100px, 7vw, 120px); 
   font-weight: 900;
   line-height: 0.85; /* Line height aur kam ki taake text compact lage */
   letter-spacing: 2px;
@@ -56,7 +56,7 @@
 
 .hero-left h1 {
   color: var(--text-main);
-  font-size: clamp(110px, 6.5vw, 110px); 
+  font-size: clamp(90px, 6.5vw, 110px); 
   font-weight: 900;
   line-height: 0.85; 
   margin-top: 5px; /* H1 aur outline text ke darmiyan thoda sa gap */
