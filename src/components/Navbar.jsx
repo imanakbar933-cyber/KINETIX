@@ -85,12 +85,13 @@ function getSavedSettings() {
   }
 }
 
-const DESKTOP_MIN = 1281; // keep in sync with the 1280px breakpoint in Navbar.css
+const DESKTOP_MIN = 1281;
 
 function Navbar() {
   const [savedSettings] = useState(getSavedSettings);
 
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -106,7 +107,9 @@ function Navbar() {
 
   const headerRef = useRef(null);
   const bodyRef = useRef(null);
+  const dropdownRef = useRef(null);
   const closeTimer = useRef(null);
+  const lastScrollY = useRef(0);
 
   /* ---------------- THEME VARIABLES ---------------- */
   useEffect(() => {
@@ -163,9 +166,10 @@ function Navbar() {
     setDraftTheme(theme);
     setDraftColors({ ...palettes[theme] });
     setCustomizerOpen(true);
+    setMenuOpen(false);
+    setDropdownOpen(false);
   };
 
-  // Plays the exit animation, then unmounts the modal
   const closeCustomizer = () => {
     setCustomizerClosing(true);
     clearTimeout(closeTimer.current);
@@ -202,17 +206,43 @@ function Navbar() {
 
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
-  /* ---------------- SCROLL ---------------- */
+  /* ---------------- SCROLL HIDE / SHOW ---------------- */
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    lastScrollY.current = window.scrollY;
+
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 50);
+
+      if (y <= 80 || menuOpen || dropdownOpen || customizerOpen) {
+        setHidden(false);
+      } else if (y > lastScrollY.current + 6) {
+        setHidden(true);
+      } else if (y < lastScrollY.current - 6) {
+        setHidden(false);
+      }
+
+      lastScrollY.current = y;
+    };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
+  }, [menuOpen, dropdownOpen, customizerOpen]);
+
+  /* ---------------- CLOSE DROPDOWN ON OUTSIDE CLICK ---------------- */
+  useEffect(() => {
+    const onDocClick = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDocClick);
+    return () => document.removeEventListener("mousedown", onDocClick);
   }, []);
 
-  /* ---------------- 3D TILT + SPOTLIGHT ---------------- */
+  /* ---------------- SPOTLIGHT + GENTLE TILT ---------------- */
   const rafRef = useRef(0);
 
   const handleTilt = (e) => {
@@ -224,16 +254,16 @@ function Navbar() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const { clientX, clientY } = e;
-    if (rafRef.current) return; // at most one style write per frame
+    if (rafRef.current) return;
 
     rafRef.current = requestAnimationFrame(() => {
       rafRef.current = 0;
       const rect = header.getBoundingClientRect();
-      const px = (clientX - rect.left) / rect.width;
-      const py = (clientY - rect.top) / rect.height;
+      const px = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1);
+      const py = Math.min(Math.max((clientY - rect.top) / rect.height, 0), 1);
 
-      body.style.setProperty("--ry", `${((px - 0.5) * 7).toFixed(2)}deg`);
-      body.style.setProperty("--rx", `${((0.5 - py) * -10).toFixed(2)}deg`);
+      body.style.setProperty("--ry", `${((px - 0.5) * 3).toFixed(2)}deg`);
+      body.style.setProperty("--rx", `${((0.5 - py) * -3).toFixed(2)}deg`);
       body.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
       body.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
     });
@@ -280,12 +310,13 @@ function Navbar() {
     <>
       <header
         ref={headerRef}
-        className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}
+        className={`navbar ${scrolled ? "navbar-scrolled" : ""} ${
+          hidden ? "navbar-hidden" : ""
+        }`}
         onMouseMove={handleTilt}
         onMouseLeave={resetTilt}
       >
         <div ref={bodyRef} className="navbar-body">
-          {/* Glass layer sits behind the content so the content can float in 3D */}
           <div className="navbar-glass" aria-hidden="true" />
 
           <div className="navbar-container">
@@ -297,18 +328,18 @@ function Navbar() {
                 aria-label="KINETIX Fitness Club Home"
               >
                 <div className="navbar-logo">
-                <div className="navbar-brand-icon">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </div>
+                  <div className="navbar-brand-icon">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </div>
 
-                <div className="navbar-brand-words">
-                  <strong>KINETIX</strong>
-                  <small>FITNESS CLUB</small>
-                </div>
+                  <div className="navbar-brand-words">
+                    <strong>KINETIX</strong>
+                    <small>FITNESS CLUB</small>
+                  </div>
                 </div>
               </Link>
             </div>
@@ -322,10 +353,14 @@ function Navbar() {
                 <span className="nav-link">About</span>
               </Link>
 
-              <div className="nav-item-dropdown">
+              <div
+                className={`nav-item-dropdown ${dropdownOpen ? "is-open" : ""}`}
+                ref={dropdownRef}
+              >
                 <button
+                  type="button"
                   className="hit"
-                  onClick={() => setDropdownOpen(!dropdownOpen)}
+                  onClick={() => setDropdownOpen((prev) => !prev)}
                   aria-expanded={dropdownOpen}
                 >
                   <span className="nav-link dropdown-toggle">
@@ -334,31 +369,47 @@ function Navbar() {
                 </button>
 
                 <div className={`dropdown-menu ${dropdownOpen ? "show" : ""}`}>
-                  <Link to="/team" className="dropdown-item" onClick={handleNavigation}>
-                    Our Team
+                  <Link
+                    to="/trainers"
+                    className="dropdown-item"
+                    onClick={handleNavigation}
+                  >
+                    Trainers
                   </Link>
 
-                  <Link to="/ClassroomPage" className="dropdown-item" onClick={handleNavigation}>
+                  <Link
+                    to="/ClassroomPage"
+                    className="dropdown-item"
+                    onClick={handleNavigation}
+                  >
                     Classes
                   </Link>
 
-                  <Link to="/schedules" className="dropdown-item" onClick={handleNavigation}>
+                  <Link
+                    to="/schedules"
+                    className="dropdown-item"
+                    onClick={handleNavigation}
+                  >
                     Schedules
                   </Link>
 
-                  <Link to="/GalleryPage" className="dropdown-item" onClick={handleNavigation}>
+                  <Link
+                    to="/GalleryPage"
+                    className="dropdown-item"
+                    onClick={handleNavigation}
+                  >
                     Gallery
                   </Link>
 
-                  <Link to="/faqpage" className="dropdown-item" onClick={handleNavigation}>
+                  <Link
+                    to="/faqpage"
+                    className="dropdown-item"
+                    onClick={handleNavigation}
+                  >
                     FAQs
                   </Link>
                 </div>
               </div>
-
-              <Link to="/trainers" className="hit" onClick={handleNavigation}>
-                <span className="nav-link">Trainers</span>
-              </Link>
 
               <Link to="/dashboard" className="hit" onClick={handleNavigation}>
                 <span className="nav-link dashboard-link">Dashboard</span>
@@ -373,29 +424,44 @@ function Navbar() {
               </Link>
 
               <div className="mobile-auth">
-                <Link to="/login" onClick={handleNavigation}>Login</Link>
-                <Link to="/signup" onClick={handleNavigation}>Register ↗</Link>
+                <Link to="/login" onClick={handleNavigation}>
+                  Login
+                </Link>
+                <Link to="/signup" onClick={handleNavigation}>
+                  Register ↗
+                </Link>
               </div>
             </nav>
 
             <div className="navbar-right">
               <button
+                type="button"
                 className="hit"
                 onClick={openCustomizer}
                 aria-label="Open theme customizer"
                 title="Customize appearance"
               >
                 <span className="theme-toggle-btn">
-                {theme === "light" ? (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="5" />
-                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                  </svg>
-                )}
+                  {theme === "light" ? (
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <circle cx="12" cy="12" r="5" />
+                      <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                  ) : (
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                  )}
                 </span>
               </button>
 
@@ -411,8 +477,9 @@ function Navbar() {
               </Link>
 
               <button
+                type="button"
                 className={`menu-toggle ${menuOpen ? "active" : ""}`}
-                onClick={() => setMenuOpen(!menuOpen)}
+                onClick={() => setMenuOpen((prev) => !prev)}
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
               >
@@ -439,7 +506,11 @@ function Navbar() {
                 <p>Personalize your website experience</p>
               </div>
 
-              <button className="theme-modal-close" onClick={cancelCustomizer}>
+              <button
+                type="button"
+                className="theme-modal-close"
+                onClick={cancelCustomizer}
+              >
                 ×
               </button>
             </div>
@@ -461,11 +532,16 @@ function Navbar() {
                     { id: "custom", label: "Custom", icon: "◉" },
                   ].map((item) => (
                     <button
+                      type="button"
                       key={item.id}
                       className="hit hit-block"
                       onClick={() => selectDraftTheme(item.id)}
                     >
-                      <span className={`theme-mode-card ${draftTheme === item.id ? "selected" : ""}`}>
+                      <span
+                        className={`theme-mode-card ${
+                          draftTheme === item.id ? "selected" : ""
+                        }`}
+                      >
                         <span className="mode-icon">{item.icon}</span>
                         <strong>{item.label}</strong>
                         <span className="theme-mode-check">✓</span>
@@ -487,13 +563,16 @@ function Navbar() {
                 <div className="accent-presets">
                   {accentPresets.map((color) => (
                     <button
+                      type="button"
                       key={color}
                       className="hit"
                       onClick={() => updateDraftColor("accent", color)}
                       aria-label={`Use accent ${color}`}
                     >
                       <span
-                        className={`accent-swatch ${draftColors.accent === color ? "selected" : ""}`}
+                        className={`accent-swatch ${
+                          draftColors.accent === color ? "selected" : ""
+                        }`}
                         style={{ "--swatch-color": color }}
                       />
                     </button>
@@ -543,7 +622,9 @@ function Navbar() {
                             <input
                               type="color"
                               value={draftColors[item.key]}
-                              onChange={(e) => updateDraftColor(item.key, e.target.value)}
+                              onChange={(e) =>
+                                updateDraftColor(item.key, e.target.value)
+                              }
                             />
                             <code>{draftColors[item.key].toUpperCase()}</code>
                           </div>
@@ -578,7 +659,10 @@ function Navbar() {
                     </small>
                     <span
                       className="theme-preview-button"
-                      style={{ background: draftColors.accent, color: "#071007" }}
+                      style={{
+                        background: draftColors.accent,
+                        color: "#071007",
+                      }}
                     >
                       GET STARTED
                     </span>
@@ -588,16 +672,16 @@ function Navbar() {
             </div>
 
             <div className="theme-modal-footer">
-              <button className="hit" onClick={resetDraft}>
+              <button type="button" className="hit" onClick={resetDraft}>
                 <span className="theme-reset-btn">↺ Reset</span>
               </button>
 
               <div className="theme-footer-actions">
-                <button className="hit" onClick={cancelCustomizer}>
+                <button type="button" className="hit" onClick={cancelCustomizer}>
                   <span className="theme-cancel-btn">Cancel</span>
                 </button>
 
-                <button className="hit" onClick={applyThemeChanges}>
+                <button type="button" className="hit" onClick={applyThemeChanges}>
                   <span className="theme-apply-btn">Apply Changes →</span>
                 </button>
               </div>
