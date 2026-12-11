@@ -86,9 +86,6 @@ function getSavedSettings() {
   }
 }
 
-<<<<<<< HEAD
-const DESKTOP_MIN = 1281;
-=======
 /* Kisi bhi scroller (window ya koi element) ka scroll top aur max nikalna */
 function readScroller(target) {
   const isDocument =
@@ -108,7 +105,6 @@ function readScroller(target) {
     max: target.scrollHeight - target.clientHeight,
   };
 }
->>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
 
 function Navbar() {
   const { pathname } = useLocation();
@@ -130,17 +126,9 @@ function Navbar() {
     ...savedSettings.palettes[savedSettings.theme],
   });
 
-<<<<<<< HEAD
-  const headerRef = useRef(null);
-  const bodyRef = useRef(null);
-  const dropdownRef = useRef(null);
-  const closeTimer = useRef(null);
-  const lastScrollY = useRef(0);
-=======
   const closeTimer = useRef(null);
   const progressRef = useRef(null);
   const loginRef = useRef(null);
->>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
 
   /* ---------------- THEME VARIABLES ---------------- */
   useEffect(() => {
@@ -237,26 +225,6 @@ function Navbar() {
 
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
-<<<<<<< HEAD
-  /* ---------------- SCROLL HIDE / SHOW ---------------- */
-  useEffect(() => {
-    lastScrollY.current = window.scrollY;
-
-    const handleScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 50);
-
-      if (y <= 80 || menuOpen || dropdownOpen || customizerOpen) {
-        setHidden(false);
-      } else if (y > lastScrollY.current + 6) {
-        setHidden(true);
-      } else if (y < lastScrollY.current - 6) {
-        setHidden(false);
-      }
-
-      lastScrollY.current = y;
-    };
-=======
   /* ---------------- SCROLL + BOTTOM PROGRESS LINE ----------------
      Window ya koi bhi bara scroll container ho, line dono ka scroll sunti hai.
      Capture mode isi liye use kiya hai (element ke scroll event bubble nahi hote). */
@@ -264,28 +232,9 @@ function Navbar() {
     const apply = (target) => {
       const { top, max } = readScroller(target);
       const progress = max > 0 ? Math.min(Math.max(top / max, 0), 1) : 0;
->>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
 
       setScrolled(top > 50);
 
-<<<<<<< HEAD
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [menuOpen, dropdownOpen, customizerOpen]);
-
-  /* ---------------- CLOSE DROPDOWN ON OUTSIDE CLICK ---------------- */
-  useEffect(() => {
-    const onDocClick = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setDropdownOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onDocClick);
-    return () => document.removeEventListener("mousedown", onDocClick);
-  }, []);
-
-  /* ---------------- SPOTLIGHT + GENTLE TILT ---------------- */
-  const rafRef = useRef(0);
-=======
       if (progressRef.current) {
         progressRef.current.style.setProperty("--scroll-progress", progress);
       }
@@ -329,7 +278,6 @@ function Navbar() {
     const refresh = () => {
       const { top, max } = readScroller(document);
       const progress = max > 0 ? Math.min(Math.max(top / max, 0), 1) : 0;
->>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
 
       setScrolled(top > 50);
 
@@ -338,23 +286,6 @@ function Navbar() {
       }
     };
 
-<<<<<<< HEAD
-    const { clientX, clientY } = e;
-    if (rafRef.current) return;
-
-    rafRef.current = requestAnimationFrame(() => {
-      rafRef.current = 0;
-      const rect = header.getBoundingClientRect();
-      const px = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1);
-      const py = Math.min(Math.max((clientY - rect.top) / rect.height, 0), 1);
-
-      body.style.setProperty("--ry", `${((px - 0.5) * 3).toFixed(2)}deg`);
-      body.style.setProperty("--rx", `${((0.5 - py) * -3).toFixed(2)}deg`);
-      body.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-      body.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-    });
-  };
-=======
     refresh();
     const t1 = setTimeout(refresh, 150);
     const t2 = setTimeout(refresh, 600);
@@ -368,7 +299,6 @@ function Navbar() {
   /* ---------------- LOGIN DROPDOWN: OUTSIDE CLICK + ESC ---------------- */
   useEffect(() => {
     if (!loginOpen) return undefined;
->>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
 
     const handleOutside = (e) => {
       if (loginRef.current && !loginRef.current.contains(e.target)) {
@@ -416,22 +346,8 @@ function Navbar() {
 
   return (
     <>
-<<<<<<< HEAD
-      <header
-        ref={headerRef}
-        className={`navbar ${scrolled ? "navbar-scrolled" : ""} ${
-          hidden ? "navbar-hidden" : ""
-        }`}
-        onMouseMove={handleTilt}
-        onMouseLeave={resetTilt}
-      >
-        <div ref={bodyRef} className="navbar-body">
-          <div className="navbar-glass" aria-hidden="true" />
-
-=======
       <header className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
         <div className="navbar-body">
->>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
           <div className="navbar-container">
             <div className="navbar-left">
               <Link
@@ -489,38 +405,6 @@ function Navbar() {
                   >
                     Trainers
                   </Link>
-<<<<<<< HEAD
-
-                  <Link
-                    to="/ClassroomPage"
-                    className="dropdown-item"
-                    onClick={handleNavigation}
-                  >
-                    Classes
-                  </Link>
-
-                  <Link
-                    to="/schedules"
-                    className="dropdown-item"
-                    onClick={handleNavigation}
-                  >
-                    Schedules
-                  </Link>
-
-                  <Link
-                    to="/GalleryPage"
-                    className="dropdown-item"
-                    onClick={handleNavigation}
-                  >
-                    Gallery
-                  </Link>
-
-                  <Link
-                    to="/faqpage"
-                    className="dropdown-item"
-                    onClick={handleNavigation}
-                  >
-=======
                   <Link to="/ClassroomPage" className="dropdown-item" onClick={handleNavigation}>
                     Classes
                   </Link>
@@ -531,19 +415,11 @@ function Navbar() {
                     Gallery
                   </Link>
                   <Link to="/faqpage" className="dropdown-item" onClick={handleNavigation}>
->>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
                     FAQs
                   </Link>
                 </div>
               </div>
 
-<<<<<<< HEAD
-              <Link to="/dashboard" className="hit" onClick={handleNavigation}>
-                <span className="nav-link dashboard-link">Dashboard</span>
-              </Link>
-
-=======
->>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
               <Link to="/plans" className="hit" onClick={handleNavigation}>
                 <span className="nav-link">Membership</span>
               </Link>
@@ -553,28 +429,14 @@ function Navbar() {
               </Link>
 
               <div className="mobile-auth">
-<<<<<<< HEAD
-                <Link to="/login" onClick={handleNavigation}>
-                  Login
-                </Link>
-                <Link to="/signup" onClick={handleNavigation}>
-                  Register ↗
-                </Link>
-=======
                 <Link to="/dashboard" onClick={handleNavigation}>Dashboard</Link>
                 <Link to="/login" onClick={handleNavigation}>Login</Link>
                 <Link to="/signup" onClick={handleNavigation}>Register ↗</Link>
->>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
               </div>
             </nav>
 
             <div className="navbar-right">
-<<<<<<< HEAD
-              <button
-                type="button"
-=======
               {/* <button
->>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
                 className="hit"
                 onClick={openCustomizer}
                 aria-label="Open theme customizer"
@@ -582,30 +444,12 @@ function Navbar() {
               >
                 <span className="theme-toggle-btn">
                   {theme === "light" ? (
-<<<<<<< HEAD
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
-=======
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
->>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
                       <circle cx="12" cy="12" r="5" />
                       <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
                     </svg>
                   ) : (
-<<<<<<< HEAD
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
-=======
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
->>>>>>> 52b52fd8e8d7887cda3ddab48acc241f486eef74
                       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                     </svg>
                   )}
