@@ -126,8 +126,8 @@
 
 .btn-outline:hover {
   background: #0f1712;
-  border-color: #4ade80;
-  color: #4ade80;
+  border-color: #03ea04;
+  color: #03ea04;
 }
 
 .btn-primary {
@@ -188,7 +188,7 @@
 
 .stat-icon.gold {
   background: rgba(74, 222, 128, 0.1);
-  color: #4ade80;
+  color: #03ea04;
   border: 1px solid rgba(74, 222, 128, 0.2);
 }
 
@@ -249,7 +249,7 @@
 
 .cat-tab.active {
   background: rgba(74, 222, 128, 0.15);
-  color: #4ade80;
+  color: #03ea04;
   border-color: rgba(74, 222, 128, 0.4);
 }
 
@@ -341,7 +341,7 @@
 .gold-bar {
   width: 5px;
   height: 22px;
-  background: #4ade80;
+  background: #03ea04;
   border-radius: 4px;
 }
 
@@ -538,7 +538,7 @@
 }
 
 .status-text {
-  color: #4ade80;
+  color: #03ea04;
 }
 
 .status-text.is-full {
